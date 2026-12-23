@@ -1,0 +1,43 @@
+{
+  "created": "2026-12-18T03:46:01",
+  "resolution_m": 10,
+  "training_rows": 2683,
+  "target": "LANE_IRI (m/km), Class 1 daytime survey",
+  "note": "Predictions on the TRAINING data: the models were trained on these same segments. They illustrate the pipeline and are NOT an evaluation (see steps 11-23).",
+  "choices": [],
+  "models": {
+    "fused": {
+      "input": "Fused (concat)",
+      "model": "XGBoost",
+      "settings": {
+        "colsample_bytree": 0.50739,
+        "learning_rate": 0.01641,
+        "max_depth": 3,
+        "min_child_weight": 7,
+        "n_estimators": 720,
+        "reg_lambda": 3.5034,
+        "subsample": 0.67949
+      },
+      "settings_from": "settings of outer fold 2 (lowest inner-CV RMSE 2.505)",
+      "n_features": 1313,
+      "cross_validated_rmse_m_per_km": 2.5443,
+      "file": "model_fused.joblib",
+      "fit_seconds": 7.2
+    },
+    "vibration": {
+      "input": "Vibration",
+      "model": "Random Forest",
+      "settings": {
+        "max_depth": 30,
+        "max_features": 0.5,
+        "min_samples_leaf": 3,
+        "n_estimators": 766
+      },
+      "settings_from": "settings of outer fold 3 (lowest inner-CV RMSE 2.579)",
+      "n_features": 33,
+      "cross_validated_rmse_m_per_km": 2.6179,
+      "file": "model_vibration.joblib",
+      "fit_seconds": 2.1
+    }
+  }
+}

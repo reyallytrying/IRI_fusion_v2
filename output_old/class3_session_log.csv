@@ -1,0 +1,29 @@
+session_id,region,vehicletype,start_utc,readings_raw,duplicates_removed,readings_after_dedup,shared_timestamp_readings,duration_s,eff_rate_hz,low_rate_flag,runs_total,runs_kept,runs_too_short_km,runs_too_few_readings,slow_readings_dropped,readings_kept,km_kept,status,reason
+2025-12-03-16-13-48,Klang Valley (MY),SUV/ MPV,2025-12-03 08:13:51,4521,55,4466,2917,267.7,16.69,False,1,1,0,0,0,4466,1.46,kept,
+2025-12-04-12-01-06,Klang Valley (MY),"Sedan/ Normal car (e.g. City, Vios, Civic)",2025-12-04 04:02:40,33471,1706,31765,24508,2064.2,15.39,False,6,4,2,0,0,30176,11.76,kept,
+2025-12-04-12-37-33,Klang Valley (MY),"Sedan/ Normal car (e.g. City, Vios, Civic)",2025-12-04 04:37:36,29591,1668,27923,21230,1366.3,20.44,False,1,1,0,0,0,27923,10.81,kept,
+2025-12-04-13-08-55,Klang Valley (MY),"Sedan/ Normal car (e.g. City, Vios, Civic)",2025-12-04 05:09:53,882,20,862,504,49.9,17.29,False,1,1,0,0,0,862,0.26,kept,
+2025-12-04-13-13-34,Klang Valley (MY),"Sedan/ Normal car (e.g. City, Vios, Civic)",2025-12-04 05:13:41,1612,0,1612,1030,77.7,20.73,False,1,1,0,0,0,1612,0.67,kept,
+2025-12-13-17-52-27,Klang Valley (MY),"Hatchback/ Small Car (e.g. Myvi, Axia, Jazz)",2025-12-13 09:52:33,17321,1285,16036,10881,861.7,18.61,False,3,3,0,0,0,16036,5.65,kept,
+2025-12-29-17-04-04,Klang Valley (MY),"SUV/ MPV (e.g. HR-V, X70, Alza)",2025-12-29 09:08:03,48868,44883,3985,865,934.5,4.26,True,7,0,7,0,0,0,0.0,rejected,7 run(s) < 0.2 km
+2026-01-16-15-45-57,Klang Valley (MY),"Hatchback/ Small Car (e.g. Myvi, Axia, Jazz)",2026-01-16 07:46:11,25,0,25,3,2.4,10.39,False,1,0,1,0,0,0,0.0,rejected,1 run(s) < 0.2 km
+2026-01-16-21-49-43,Klang Valley (MY),"Hatchback/ Small Car (e.g. Myvi, Axia, Jazz)",2026-01-16 13:49:52,39,0,39,0,1.0,39.12,False,1,0,1,0,0,0,0.0,rejected,1 run(s) < 0.2 km
+2026-01-20-11-10-07,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-01-20 04:10:17,15,0,15,0,0.9,15.87,False,1,0,1,0,0,0,0.0,rejected,1 run(s) < 0.2 km
+2026-01-20-11-38-13,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-01-20 04:40:32,2352,55,2297,6,290.7,7.9,True,1,1,0,0,0,2297,2.25,kept,low sampling rate (flagged)
+2026-01-27-14-35-59,Bandung (ID),"Sedan/ Normal car (e.g. City, Vios, Civic)",2026-01-27 07:36:06,2293,24,2269,350,339.4,6.69,True,2,1,1,0,0,2254,2.14,kept,low sampling rate (flagged)
+2026-01-27-14-48-21,Bandung (ID),"Sedan/ Normal car (e.g. City, Vios, Civic)",2026-01-27 07:48:28,2496,44,2452,684,136.0,18.04,False,1,1,0,0,0,2452,0.55,kept,
+2026-02-01-09-35-09,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-02-01 03:03:02,53286,6017,47269,39645,1980.0,23.87,False,2,2,0,0,0,47269,10.59,kept,
+2026-02-03-14-26-52,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-02-03 07:27:00,90,0,90,17,9.8,9.21,True,1,0,1,0,0,0,0.0,rejected,1 run(s) < 0.2 km
+2026-02-03-21-45-35,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-02-03 14:45:42,880,20,860,185,53.3,16.13,False,1,1,0,0,0,860,0.52,kept,
+2026-02-03-21-50-44,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-02-03 14:50:58,12670,39,12631,6885,679.7,18.58,False,2,1,1,0,0,12529,5.48,kept,
+2026-02-03-22-05-12,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-02-03 15:05:19,11153,65,11088,6007,560.1,19.8,False,1,1,0,0,0,11088,5.47,kept,
+2026-02-03-23-09-11,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-02-03 16:11:45,7128,24,7104,3335,370.8,19.16,False,1,1,0,0,0,7104,2.9,kept,
+2026-02-03-23-18-50,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-02-03 16:18:55,6299,0,6299,2918,333.0,18.92,False,1,1,0,0,0,6299,2.9,kept,
+2026-02-03-23-28-10,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-02-03 16:40:20,2403,11,2392,860,136.2,17.57,False,1,1,0,0,0,2392,1.46,kept,
+2026-02-03-23-42-53,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-02-03 16:43:25,2150,0,2150,804,120.9,17.79,False,1,1,0,0,0,2150,1.4,kept,
+2026-02-03-23-45-37,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-02-03 16:48:11,2613,46,2567,975,144.0,17.83,False,1,1,0,0,0,2567,1.48,kept,
+2026-02-03-23-50-47,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-02-03 16:51:16,2119,0,2119,746,119.4,17.75,False,1,1,0,0,0,2119,1.48,kept,
+2026-02-03-23-59-02,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-02-03 17:00:35,9753,85,9668,4937,548.0,17.64,False,2,2,0,0,0,9668,5.07,kept,
+2026-02-04-00-10-14,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-02-03 17:10:19,9354,0,9354,4730,533.8,17.52,False,2,1,1,0,0,9321,4.99,kept,
+2026-02-04-00-19-14,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-02-03 17:19:18,9991,36,9955,5241,580.7,17.14,False,2,2,0,0,0,9955,4.96,kept,
+2026-02-04-00-29-25,Bandung (ID),"SUV/ MPV (e.g. HR-V, X70, Alza)",2026-02-03 17:29:28,8814,0,8814,4504,514.4,17.13,False,3,3,0,0,0,8814,4.94,kept,

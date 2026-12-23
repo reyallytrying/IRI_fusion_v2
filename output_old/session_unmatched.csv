@@ -1,0 +1,29 @@
+kind,session_id,run_id,run_km,reason,survey,location,lane,lane_direction,lane_km
+phone_run,2025-12-03-16-13-48,2025-12-03-16-13-48_r0,1.459,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2025-12-04-12-01-06,2025-12-04-12-01-06_r0,0.433,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2025-12-04-12-01-06,2025-12-04-12-01-06_r3,2.084,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2025-12-04-12-01-06,2025-12-04-12-01-06_r4,4.092,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2025-12-04-12-01-06,2025-12-04-12-01-06_r5,5.148,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2025-12-04-12-37-33,2025-12-04-12-37-33_r0,10.811,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2025-12-04-13-08-55,2025-12-04-13-08-55_r0,0.261,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2025-12-04-13-13-34,2025-12-04-13-13-34_r0,0.666,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2025-12-13-17-52-27,2025-12-13-17-52-27_r0,0.974,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2025-12-13-17-52-27,2025-12-13-17-52-27_r1,1.542,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2025-12-13-17-52-27,2025-12-13-17-52-27_r2,3.131,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2026-01-20-11-38-13,2026-01-20-11-38-13_r0,2.247,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2026-01-27-14-35-59,2026-01-27-14-35-59_r1,2.135,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2026-01-27-14-48-21,2026-01-27-14-48-21_r0,0.549,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2026-02-01-09-35-09,2026-02-01-09-35-09_r0,6.375,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2026-02-01-09-35-09,2026-02-01-09-35-09_r1,4.214,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2026-02-03-21-45-35,2026-02-03-21-45-35_r0,0.525,road not covered by a daytime survey (no lane within 200 m),,,,,
+phone_run,2026-02-03-23-59-02,2026-02-03-23-59-02_r0,4.533,AMBIGUOUS between LOCATION3_SIANG_L1 and LOCATION3_SIANG_L2 (median distances within 1.5 m),,,,,
+phone_run,2026-02-04-00-10-14,2026-02-04-00-10-14_r0,4.987,AMBIGUOUS between LOCATION3_SIANG_R1 and LOCATION3_SIANG_R2 (median distances within 1.5 m),,,,,
+phone_run,2026-02-04-00-19-14,2026-02-04-00-19-14_r0,1.752,AMBIGUOUS between LOCATION3_SIANG_L1 and LOCATION3_SIANG_L2 (median distances within 1.5 m),,,,,
+phone_run,2026-02-04-00-29-25,2026-02-04-00-29-25_r2,1.839,AMBIGUOUS between LOCATION3_SIANG_R1 and LOCATION3_SIANG_R2 (median distances within 1.5 m),,,,,
+daytime_lane,,,,only AMBIGUOUS phone runs,LOCATION3_SIANG_L2,3.0,L2,N,5.03
+daytime_lane,,,,only AMBIGUOUS phone runs,LOCATION3_SIANG_R1,3.0,R1,S,5.03
+daytime_lane,,,,"no phone run passed; best 2026-02-03-23-42-53_r0: coverage 100%, direction 100%",LOCATION4_SIANG_R1,4.0,R1,S,1.46
+daytime_lane,,,,"no phone run passed; best 2026-02-03-23-28-10_r0: coverage 2%, direction 0%",Location5_siang_L1,5.0,L1,E,15.38
+daytime_lane,,,,"no phone run passed; best 2026-02-04-00-29-25_r2: coverage 2%, direction 0%",Location5_siang_L2,5.0,L2,E,15.4
+daytime_lane,,,,"no phone run passed; best 2026-02-03-23-28-10_r0: coverage 2%, direction 0%",Location5_siang_R1,5.0,R1,W,15.4
+daytime_lane,,,,"no phone run passed; best 2026-02-03-23-45-37_r0: coverage 4%, direction 0%",Location5_siang_R2,5.0,R2,W,15.42

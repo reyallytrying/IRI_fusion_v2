@@ -1,0 +1,17 @@
+# --- Source code only: no data, no outputs ----------------------------------
+data/
+output/
+weights/
+
+# --- Python / environment -------------------------------------------------
+.venv/
+__pycache__/
+*.pyc
+*.parquet
+*.joblib
+*.jpg
+*.jpeg
+*.png
+.DS_Store
+.ipynb_checkpoints/
+.vscode/

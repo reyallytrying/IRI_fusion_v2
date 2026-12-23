@@ -1,0 +1,111 @@
+resolution_m,split,stratification,stratum,n,mean_iri,role,model_name,rmse,gate_mean
+10,blocks,readings,low (<= 18 readings),948,5.0177,vibration,Vibration / Random Forest,2.5759,
+10,blocks,readings,low (<= 18 readings),948,5.0177,image,Image / XGBoost,2.5815,
+10,blocks,readings,low (<= 18 readings),948,5.0177,fused,Fused (concat) / XGBoost,2.4611,
+10,blocks,readings,low (<= 18 readings),948,5.0177,attention,Fused (attention) / Attention,2.5193,0.5066
+10,blocks,readings,low (<= 18 readings),948,5.0177,mean only,Mean only,2.8602,
+10,blocks,readings,middle (18-22 readings),864,5.1783,vibration,Vibration / Random Forest,2.3396,
+10,blocks,readings,middle (18-22 readings),864,5.1783,image,Image / XGBoost,2.4902,
+10,blocks,readings,middle (18-22 readings),864,5.1783,fused,Fused (concat) / XGBoost,2.2421,
+10,blocks,readings,middle (18-22 readings),864,5.1783,attention,Fused (attention) / Attention,2.2867,0.5057
+10,blocks,readings,middle (18-22 readings),864,5.1783,mean only,Mean only,2.8807,
+10,blocks,readings,high (> 22 readings),871,6.1173,vibration,Vibration / Random Forest,2.9405,
+10,blocks,readings,high (> 22 readings),871,6.1173,image,Image / XGBoost,3.268,
+10,blocks,readings,high (> 22 readings),871,6.1173,fused,Fused (concat) / XGBoost,2.9102,
+10,blocks,readings,high (> 22 readings),871,6.1173,attention,Fused (attention) / Attention,3.0163,0.4989
+10,blocks,readings,high (> 22 readings),871,6.1173,mean only,Mean only,3.7081,
+10,blocks,speed quality ratio,< 0.8,13,9.28,vibration,Vibration / Random Forest,6.664,
+10,blocks,speed quality ratio,< 0.8,13,9.28,image,Image / XGBoost,6.6941,
+10,blocks,speed quality ratio,< 0.8,13,9.28,fused,Fused (concat) / XGBoost,6.2892,
+10,blocks,speed quality ratio,< 0.8,13,9.28,attention,Fused (attention) / Attention,6.4815,0.464
+10,blocks,speed quality ratio,< 0.8,13,9.28,mean only,Mean only,7.3913,
+10,blocks,speed quality ratio,0.8 - < 1.0,1,18.85,vibration,Vibration / Random Forest,12.1666,
+10,blocks,speed quality ratio,0.8 - < 1.0,1,18.85,image,Image / XGBoost,11.7143,
+10,blocks,speed quality ratio,0.8 - < 1.0,1,18.85,fused,Fused (concat) / XGBoost,11.1892,
+10,blocks,speed quality ratio,0.8 - < 1.0,1,18.85,attention,Fused (attention) / Attention,10.9783,0.4873
+10,blocks,speed quality ratio,0.8 - < 1.0,1,18.85,mean only,Mean only,13.576,
+10,blocks,speed quality ratio,= 1.0,2669,5.4026,vibration,Vibration / Random Forest,2.5843,
+10,blocks,speed quality ratio,= 1.0,2669,5.4026,image,Image / XGBoost,2.755,
+10,blocks,speed quality ratio,= 1.0,2669,5.4026,fused,Fused (concat) / XGBoost,2.5106,
+10,blocks,speed quality ratio,= 1.0,2669,5.4026,attention,Fused (attention) / Attention,2.5819,0.504
+10,blocks,speed quality ratio,= 1.0,2669,5.4026,mean only,Mean only,3.1215,
+10,blocks,alignment error,low (<= 1.9 m),895,5.1615,vibration,Vibration / Random Forest,2.6597,
+10,blocks,alignment error,low (<= 1.9 m),895,5.1615,image,Image / XGBoost,2.7101,
+10,blocks,alignment error,low (<= 1.9 m),895,5.1615,fused,Fused (concat) / XGBoost,2.5708,
+10,blocks,alignment error,low (<= 1.9 m),895,5.1615,attention,Fused (attention) / Attention,2.6172,0.5029
+10,blocks,alignment error,low (<= 1.9 m),895,5.1615,mean only,Mean only,3.1119,
+10,blocks,alignment error,middle (1.9-3.7 m),894,5.349,vibration,Vibration / Random Forest,2.5874,
+10,blocks,alignment error,middle (1.9-3.7 m),894,5.349,image,Image / XGBoost,2.8197,
+10,blocks,alignment error,middle (1.9-3.7 m),894,5.349,fused,Fused (concat) / XGBoost,2.4781,
+10,blocks,alignment error,middle (1.9-3.7 m),894,5.349,attention,Fused (attention) / Attention,2.5429,0.5015
+10,blocks,alignment error,middle (1.9-3.7 m),894,5.349,mean only,Mean only,3.3104,
+10,blocks,alignment error,high (> 3.7 m),894,5.769,vibration,Vibration / Random Forest,2.6408,
+10,blocks,alignment error,high (> 3.7 m),894,5.769,image,Image / XGBoost,2.8568,
+10,blocks,alignment error,high (> 3.7 m),894,5.769,fused,Fused (concat) / XGBoost,2.6029,
+10,blocks,alignment error,high (> 3.7 m),894,5.769,attention,Fused (attention) / Attention,2.7063,0.5071
+10,blocks,alignment error,high (> 3.7 m),894,5.769,mean only,Mean only,3.072,
+10,blocks,occlusion,clear,2500,5.3658,vibration,Vibration / Random Forest,2.5369,
+10,blocks,occlusion,clear,2500,5.3658,image,Image / XGBoost,2.7215,
+10,blocks,occlusion,clear,2500,5.3658,fused,Fused (concat) / XGBoost,2.473,
+10,blocks,occlusion,clear,2500,5.3658,attention,Fused (attention) / Attention,2.5437,0.5054
+10,blocks,occlusion,clear,2500,5.3658,mean only,Mean only,3.0802,
+10,blocks,occlusion,occluded,183,6.2541,vibration,Vibration / Random Forest,3.667,
+10,blocks,occlusion,occluded,183,6.2541,image,Image / XGBoost,3.6672,
+10,blocks,occlusion,occluded,183,6.2541,fused,Fused (concat) / XGBoost,3.4458,
+10,blocks,occlusion,occluded,183,6.2541,attention,Fused (attention) / Attention,3.5317,0.4814
+10,blocks,occlusion,occluded,183,6.2541,mean only,Mean only,4.1696,
+100,blocks,readings,low (<= 183 readings),88,5.5681,vibration,Vibration / Random Forest,3.3127,
+100,blocks,readings,low (<= 183 readings),88,5.5681,image,Image / SVR,3.1819,
+100,blocks,readings,low (<= 183 readings),88,5.5681,fused,Fused (concat) / SVR,3.2727,
+100,blocks,readings,low (<= 183 readings),88,5.5681,attention,Fused (attention) / Attention,3.2859,0.5033
+100,blocks,readings,low (<= 183 readings),88,5.5681,mean only,Mean only,3.3747,
+100,blocks,readings,middle (183-219 readings),89,4.9324,vibration,Vibration / Random Forest,1.3495,
+100,blocks,readings,middle (183-219 readings),89,4.9324,image,Image / SVR,1.5503,
+100,blocks,readings,middle (183-219 readings),89,4.9324,fused,Fused (concat) / SVR,1.272,
+100,blocks,readings,middle (183-219 readings),89,4.9324,attention,Fused (attention) / Attention,1.5201,0.4994
+100,blocks,readings,middle (183-219 readings),89,4.9324,mean only,Mean only,2.1903,
+100,blocks,readings,high (> 219 readings),87,6.8759,vibration,Vibration / Random Forest,2.7711,
+100,blocks,readings,high (> 219 readings),87,6.8759,image,Image / SVR,3.1948,
+100,blocks,readings,high (> 219 readings),87,6.8759,fused,Fused (concat) / SVR,2.966,
+100,blocks,readings,high (> 219 readings),87,6.8759,attention,Fused (attention) / Attention,3.0688,0.4986
+100,blocks,readings,high (> 219 readings),87,6.8759,mean only,Mean only,3.5298,
+100,blocks,speed quality ratio,< 0.8,2,9.83,vibration,Vibration / Random Forest,3.0557,
+100,blocks,speed quality ratio,< 0.8,2,9.83,image,Image / SVR,4.2002,
+100,blocks,speed quality ratio,< 0.8,2,9.83,fused,Fused (concat) / SVR,3.7756,
+100,blocks,speed quality ratio,< 0.8,2,9.83,attention,Fused (attention) / Attention,3.349,0.4835
+100,blocks,speed quality ratio,< 0.8,2,9.83,mean only,Mean only,4.7379,
+100,blocks,speed quality ratio,0.8 - < 1.0,4,8.625,vibration,Vibration / Random Forest,6.3515,
+100,blocks,speed quality ratio,0.8 - < 1.0,4,8.625,image,Image / SVR,5.6837,
+100,blocks,speed quality ratio,0.8 - < 1.0,4,8.625,fused,Fused (concat) / SVR,6.1555,
+100,blocks,speed quality ratio,0.8 - < 1.0,4,8.625,attention,Fused (attention) / Attention,4.8784,0.4802
+100,blocks,speed quality ratio,0.8 - < 1.0,4,8.625,mean only,Mean only,6.2822,
+100,blocks,speed quality ratio,= 1.0,258,5.7093,vibration,Vibration / Random Forest,2.5026,
+100,blocks,speed quality ratio,= 1.0,258,5.7093,image,Image / SVR,2.6621,
+100,blocks,speed quality ratio,= 1.0,258,5.7093,fused,Fused (concat) / SVR,2.5455,
+100,blocks,speed quality ratio,= 1.0,258,5.7093,attention,Fused (attention) / Attention,2.6832,0.5009
+100,blocks,speed quality ratio,= 1.0,258,5.7093,mean only,Mean only,2.9925,
+100,blocks,alignment error,low (<= 1.8 m),88,5.3433,vibration,Vibration / Random Forest,2.6036,
+100,blocks,alignment error,low (<= 1.8 m),88,5.3433,image,Image / SVR,2.509,
+100,blocks,alignment error,low (<= 1.8 m),88,5.3433,fused,Fused (concat) / SVR,2.5495,
+100,blocks,alignment error,low (<= 1.8 m),88,5.3433,attention,Fused (attention) / Attention,2.548,0.4974
+100,blocks,alignment error,low (<= 1.8 m),88,5.3433,mean only,Mean only,3.0757,
+100,blocks,alignment error,middle (1.8-3.6 m),88,5.9799,vibration,Vibration / Random Forest,2.895,
+100,blocks,alignment error,middle (1.8-3.6 m),88,5.9799,image,Image / SVR,3.0075,
+100,blocks,alignment error,middle (1.8-3.6 m),88,5.9799,fused,Fused (concat) / SVR,2.8284,
+100,blocks,alignment error,middle (1.8-3.6 m),88,5.9799,attention,Fused (attention) / Attention,2.9984,0.4998
+100,blocks,alignment error,middle (1.8-3.6 m),88,5.9799,mean only,Mean only,3.3292,
+100,blocks,alignment error,high (> 3.6 m),88,6.031,vibration,Vibration / Random Forest,2.2909,
+100,blocks,alignment error,high (> 3.6 m),88,6.031,image,Image / SVR,2.7029,
+100,blocks,alignment error,high (> 3.6 m),88,6.031,fused,Fused (concat) / SVR,2.5582,
+100,blocks,alignment error,high (> 3.6 m),88,6.031,attention,Fused (attention) / Attention,2.6386,0.5041
+100,blocks,alignment error,high (> 3.6 m),88,6.031,mean only,Mean only,2.831,
+100,blocks,occlusion,clear,242,5.5829,vibration,Vibration / Random Forest,2.4028,
+100,blocks,occlusion,clear,242,5.5829,image,Image / SVR,2.5009,
+100,blocks,occlusion,clear,242,5.5829,fused,Fused (concat) / SVR,2.3876,
+100,blocks,occlusion,clear,242,5.5829,attention,Fused (attention) / Attention,2.468,0.5013
+100,blocks,occlusion,clear,242,5.5829,mean only,Mean only,2.9097,
+100,blocks,occlusion,occluded,22,8.0045,vibration,Vibration / Random Forest,4.2573,
+100,blocks,occlusion,occluded,22,8.0045,image,Image / SVR,4.6676,
+100,blocks,occlusion,occluded,22,8.0045,fused,Fused (concat) / SVR,4.6334,
+100,blocks,occlusion,occluded,22,8.0045,attention,Fused (attention) / Attention,4.7726,0.4912
+100,blocks,occlusion,occluded,22,8.0045,mean only,Mean only,4.5936,

@@ -1,0 +1,651 @@
+------------------------------------------------------------------------------------------------
+STAGE 6b - attention fusion, same rows and folds as step 11   (device: mps)
+AdamW lr 0.001 wd 0.0001, batch 64, <= 200 epochs, patience 20, seeds [42, 43, 44], validation = 15% of training blocks
+------------------------------------------------------------------------------------------------
+
+=== 10 m: 2,587 rows; 33 vibration+quality, 1280 image inputs
+    folds loaded from output/models/folds_10m.csv (same as step 11)
+    [blocks  ] fold 1: train 1,776 / val 293 / test 518  best epochs [1, 2, 2]  RMSE 2.344  R2 +0.350  gate 0.50  (18 s)
+    [blocks  ] fold 2: train 1,730 / val 340 / test 517  best epochs [4, 4, 3]  RMSE 2.452  R2 +0.395  gate 0.51  (15 s)
+    [blocks  ] fold 3: train 1,691 / val 379 / test 517  best epochs [2, 5, 3]  RMSE 2.502  R2 +0.199  gate 0.51  (14 s)
+    [blocks  ] fold 4: train 1,736 / val 334 / test 517  best epochs [1, 1, 1]  RMSE 2.587  R2 +0.254  gate 0.50  (13 s)
+    [blocks  ] fold 5: train 1,725 / val 344 / test 518  best epochs [2, 2, 1]  RMSE 3.196  R2 +0.248  gate 0.51  (13 s)
+    [blocks  ] Fused (attention) RMSE 2.616 +- 0.336  R2 +0.289  r 0.549
+    [location] fold 1: train 1,314 / val 193 / test 1,080  best epochs [2, 3, 1]  RMSE 2.294  R2 +0.213  gate 0.50  (11 s)
+    [location] fold 2: train 1,659 / val 364 / test 564  best epochs [2, 1, 1]  RMSE 3.707  R2 +0.079  gate 0.49  (12 s)
+    [location] fold 3: train 1,613 / val 313 / test 661  best epochs [1, 1, 1]  RMSE 3.148  R2 -0.580  gate 0.50  (12 s)
+    [location] fold 4: train 1,985 / val 320 / test 282  best epochs [1, 1, 1]  RMSE 2.569  R2 -0.462  gate 0.48  (15 s)
+    [location] Fused (attention) RMSE 2.929 +- 0.628  R2 -0.188  r 0.290
+
+=== 100 m: 255 rows; 33 vibration+quality, 1280 image inputs
+    folds loaded from output/models/folds_100m.csv (same as step 11)
+    [blocks  ] fold 1: train 174 / val 30 / test 51  best epochs [3, 5, 6]  RMSE 3.353  R2 +0.178  gate 0.50  (4 s)
+    [blocks  ] fold 2: train 174 / val 30 / test 51  best epochs [18, 15, 19]  RMSE 3.324  R2 +0.216  gate 0.49  (5 s)
+    [blocks  ] fold 3: train 168 / val 36 / test 51  best epochs [1, 1, 1]  RMSE 2.424  R2 +0.243  gate 0.50  (3 s)
+    [blocks  ] fold 4: train 171 / val 33 / test 51  best epochs [4, 5, 3]  RMSE 2.901  R2 +0.272  gate 0.50  (3 s)
+    [blocks  ] fold 5: train 172 / val 32 / test 51  best epochs [4, 6, 2]  RMSE 1.946  R2 -0.233  gate 0.50  (3 s)
+    [blocks  ] Fused (attention) RMSE 2.790 +- 0.604  R2 +0.135  r 0.482
+    [location] fold 1: train 130 / val 17 / test 108  best epochs [38, 52, 62]  RMSE 1.484  R2 +0.259  gate 0.47  (10 s)
+    [location] fold 2: train 177 / val 23 / test 55  best epochs [4, 5, 1]  RMSE 2.765  R2 +0.072  gate 0.50  (3 s)
+    [location] fold 3: train 160 / val 30 / test 65  best epochs [15, 7, 16]  RMSE 4.742  R2 -0.033  gate 0.48  (5 s)
+    [location] fold 4: train 189 / val 39 / test 27  best epochs [55, 40, 55]  RMSE 2.086  R2 +0.036  gate 0.49  (9 s)
+    [location] Fused (attention) RMSE 2.769 +- 1.415  R2 +0.083  r 0.412
+
+================================================================================================
+Attention vs the best baseline (mean over folds)
+================================================================================================
+ 10 m blocks    Attention RMSE 2.616 (0.336)  R2 +0.289  | best baseline Fused (concat) + XGBoost: 2.561 (0.373)  | mean only 3.139  | gate 0.51
+ 10 m location  Attention RMSE 2.929 (0.628)  R2 -0.188  | best baseline Vibration + Random Forest: 2.718 (0.726)  | mean only 3.336  | gate 0.50
+100 m blocks    Attention RMSE 2.789 (0.604)  R2 +0.135  | best baseline Fused (concat) + XGBoost: 2.560 (0.697)  | mean only 3.181  | gate 0.50
+100 m location  Attention RMSE 2.769 (1.415)  R2 +0.084  | best baseline Fused (concat) + Random Forest: 2.690 (1.503)  | mean only 3.334  | gate 0.48
+------------------------------------------------------------------------------------------------
+Saved results_folds.csv / results_summary.csv (attention rows appended), attention_oof_10m.csv, attention_oof_100m.csv, attention_loss_curve.png  in output/models/
+Done in 2.8 min
+----------------------------------------------------------------------------------------------------
+STAGE 7a - equal-effort tuning: 30 candidates x 3 inner GroupKFold folds per model x input x outer fold
+Models: Random Forest, XGBoost, SVR (Ridge already tunes its penalty)   Inputs: Vibration, Image, Fused (concat), Fused (PCA)
+----------------------------------------------------------------------------------------------------
+Estimated run time (one fit timed per model x input, 8 parallel workers):
+   10 m:  145.1 min   (slowest: Fused (concat) + XGBoost, 54.9 min)
+  100 m:   27.4 min   (slowest: Fused (concat) + XGBoost, 12.2 min)
+  total :  172.4 min  (~2.9 h; splits: blocks, location). Treat as +-50%.
+
+=== 10 m: 2,587 rows; outer splits: blocks (5 folds), location (4 folds)
+    [blocks  ] Vibration       Random Forest RMSE 2.591 +- 0.315  (inner 2.607)  R2 +0.303   2.8 min  [total 3 min]
+    [blocks  ] Vibration       XGBoost       RMSE 2.582 +- 0.292  (inner 2.611)  R2 +0.307   1.4 min  [total 4 min]
+    [blocks  ] Vibration       SVR           RMSE 2.598 +- 0.318  (inner 2.656)  R2 +0.301   0.2 min  [total 4 min]
+    [blocks  ] Image           Random Forest RMSE 2.818 +- 0.373  (inner 2.854)  R2 +0.177   96.1 min  [total 101 min]
+    [blocks  ] Image           XGBoost       RMSE 2.812 +- 0.374  (inner 2.856)  R2 +0.181   90.3 min  [total 191 min]
+    [blocks  ] Image           SVR           RMSE 2.853 +- 0.395  (inner 2.894)  R2 +0.158   3.9 min  [total 195 min]
+    [blocks  ] Fused (concat)  Random Forest RMSE 2.567 +- 0.362  (inner 2.635)  R2 +0.317   104.2 min  [total 299 min]
+    [blocks  ] Fused (concat)  XGBoost       RMSE 2.562 +- 0.355  (inner 2.602)  R2 +0.319   86.6 min  [total 386 min]
+    [blocks  ] Fused (concat)  SVR           RMSE 2.594 +- 0.360  (inner 2.637)  R2 +0.303   4.0 min  [total 390 min]
+    [blocks  ] Fused (PCA)     Random Forest RMSE 2.622 +- 0.335  (inner 2.649)  R2 +0.286   2.3 min  [total 392 min]
+    [blocks  ] Fused (PCA)     XGBoost       RMSE 2.621 +- 0.331  (inner 2.652)  R2 +0.288   1.4 min  [total 393 min]
+    [blocks  ] Fused (PCA)     SVR           RMSE 2.608 +- 0.330  (inner 2.655)  R2 +0.296   0.7 min  [total 394 min]
+    [location] Vibration       Random Forest RMSE 2.813 +- 0.639  (inner 2.574)  R2 -0.080   2.0 min  [total 396 min]
+    [location] Vibration       XGBoost       RMSE 2.758 +- 0.547  (inner 2.589)  R2 -0.051   1.1 min  [total 397 min]
+    [location] Vibration       SVR           RMSE 2.780 +- 0.670  (inner 2.624)  R2 -0.040   0.1 min  [total 397 min]
+    [location] Image           Random Forest RMSE 3.181 +- 0.897  (inner 2.841)  R2 -0.422   78.0 min  [total 475 min]
+    [location] Image           XGBoost       RMSE 3.179 +- 0.897  (inner 2.847)  R2 -0.425   70.8 min  [total 546 min]
+    [location] Image           SVR           RMSE 3.182 +- 0.784  (inner 2.881)  R2 -0.390   2.8 min  [total 549 min]
+    [location] Fused (concat)  Random Forest RMSE 2.854 +- 0.781  (inner 2.589)  R2 -0.112   74.3 min  [total 623 min]
+    [location] Fused (concat)  XGBoost       RMSE 2.847 +- 0.656  (inner 2.562)  R2 -0.125   67.7 min  [total 691 min]
+    [location] Fused (concat)  SVR           RMSE 2.800 +- 0.625  (inner 2.618)  R2 -0.058   2.9 min  [total 694 min]
+    [location] Fused (PCA)     Random Forest RMSE 2.904 +- 0.653  (inner 2.611)  R2 -0.156   1.7 min  [total 695 min]
+    [location] Fused (PCA)     XGBoost       RMSE 2.880 +- 0.588  (inner 2.604)  R2 -0.144   1.1 min  [total 697 min]
+    [location] Fused (PCA)     SVR           RMSE 2.837 +- 0.660  (inner 2.617)  R2 -0.089   0.5 min  [total 697 min]
+
+=== 100 m: 255 rows; outer splits: blocks (5 folds), location (4 folds)
+    [blocks  ] Vibration       Random Forest RMSE 2.887 +- 0.703  (inner 2.890)  R2 +0.103   0.4 min  [total 698 min]
+    [blocks  ] Vibration       XGBoost       RMSE 2.957 +- 0.504  (inner 2.896)  R2 -0.044   0.4 min  [total 698 min]
+    [blocks  ] Vibration       SVR           RMSE 2.861 +- 0.950  (inner 2.870)  R2 +0.158   0.0 min  [total 698 min]
+    [blocks  ] Image           Random Forest RMSE 2.759 +- 0.752  (inner 2.784)  R2 +0.173   3.6 min  [total 701 min]
+    [blocks  ] Image           XGBoost       RMSE 2.752 +- 0.770  (inner 2.831)  R2 +0.173   16.0 min  [total 718 min]
+    [blocks  ] Image           SVR           RMSE 2.898 +- 0.842  (inner 2.879)  R2 +0.118   0.0 min  [total 718 min]
+    [blocks  ] Fused (concat)  Random Forest RMSE 2.672 +- 0.769  (inner 2.727)  R2 +0.241   3.6 min  [total 721 min]
+    [blocks  ] Fused (concat)  XGBoost       RMSE 2.508 +- 0.771  (inner 2.728)  R2 +0.326   17.2 min  [total 738 min]
+    [blocks  ] Fused (concat)  SVR           RMSE 2.998 +- 0.535  (inner 2.728)  R2 -0.027   0.0 min  [total 738 min]
+    [blocks  ] Fused (PCA)     Random Forest RMSE 2.709 +- 0.844  (inner 2.772)  R2 +0.236   0.4 min  [total 739 min]
+    [blocks  ] Fused (PCA)     XGBoost       RMSE 2.804 +- 0.808  (inner 2.777)  R2 +0.165   0.3 min  [total 739 min]
+    [blocks  ] Fused (PCA)     SVR           RMSE 2.903 +- 0.833  (inner 2.775)  R2 +0.115   0.1 min  [total 739 min]
+    [location] Vibration       Random Forest RMSE 2.871 +- 1.403  (inner 2.804)  R2 -0.007   0.3 min  [total 740 min]
+    [location] Vibration       XGBoost       RMSE 2.904 +- 1.319  (inner 2.799)  R2 -0.086   0.3 min  [total 740 min]
+    [location] Vibration       SVR           RMSE 2.975 +- 1.495  (inner 2.777)  R2 -0.091   0.0 min  [total 740 min]
+    [location] Image           Random Forest RMSE 2.859 +- 1.521  (inner 2.687)  R2 +0.028   3.0 min  [total 743 min]
+    [location] Image           XGBoost       RMSE 2.979 +- 1.613  (inner 2.723)  R2 -0.074   11.9 min  [total 755 min]
+    [location] Image           SVR           RMSE 2.894 +- 1.484  (inner 2.816)  R2 +0.001   0.0 min  [total 755 min]
+    [location] Fused (concat)  Random Forest RMSE 2.717 +- 1.436  (inner 2.613)  R2 +0.120   3.1 min  [total 758 min]
+    [location] Fused (concat)  XGBoost       RMSE 2.681 +- 1.483  (inner 2.574)  R2 +0.151   12.1 min  [total 770 min]
+    [location] Fused (concat)  SVR           RMSE 2.902 +- 1.313  (inner 2.668)  R2 -0.084   0.1 min  [total 770 min]
+    [location] Fused (PCA)     Random Forest RMSE 2.979 +- 1.253  (inner 2.668)  R2 -0.131   0.3 min  [total 770 min]
+    [location] Fused (PCA)     XGBoost       RMSE 3.379 +- 1.136  (inner 2.676)  R2 -0.625   0.2 min  [total 771 min]
+    [location] Fused (PCA)     SVR           RMSE 2.958 +- 1.325  (inner 2.689)  R2 -0.119   0.1 min  [total 771 min]
+
+====================================================================================================
+TUNED (nested CV) vs UNTUNED (step 11): mean RMSE over outer folds
+====================================================================================================
+
+10 m, split = blocks
+         input         model    tuned RMSE inner RMSE untuned change     R2
+     Vibration Random Forest 2.591 (0.315)      2.607   2.628  -1.4% +0.303
+     Vibration       XGBoost 2.582 (0.291)      2.611   2.663  -3.0% +0.307
+     Vibration           SVR 2.598 (0.318)      2.656   2.628  -1.1% +0.300
+         Image Random Forest 2.818 (0.373)      2.853   2.828  -0.3% +0.177
+         Image       XGBoost 2.812 (0.374)      2.856   2.820  -0.3% +0.181
+         Image           SVR 2.853 (0.395)      2.894   2.878  -0.9% +0.158
+Fused (concat) Random Forest 2.567 (0.362)      2.635   2.669  -3.8% +0.317
+Fused (concat)       XGBoost 2.562 (0.355)      2.602   2.561  +0.0% +0.319
+Fused (concat)           SVR 2.594 (0.360)      2.637   2.613  -0.7% +0.303
+   Fused (PCA) Random Forest 2.622 (0.335)      2.649   2.624  -0.1% +0.286
+   Fused (PCA)       XGBoost 2.621 (0.331)      2.652   2.675  -2.0% +0.288
+   Fused (PCA)           SVR 2.608 (0.330)      2.655   2.670  -2.3% +0.295
+
+10 m, split = location
+         input         model    tuned RMSE inner RMSE untuned change     R2
+     Vibration Random Forest 2.813 (0.639)      2.574   2.718  +3.5% -0.080
+     Vibration       XGBoost 2.758 (0.547)      2.589   2.804  -1.6% -0.051
+     Vibration           SVR 2.780 (0.670)      2.624   2.853  -2.6% -0.040
+         Image Random Forest 3.181 (0.897)      2.841   3.144  +1.2% -0.422
+         Image       XGBoost 3.179 (0.897)      2.848   3.210  -1.0% -0.425
+         Image           SVR 3.182 (0.784)      2.881   3.224  -1.3% -0.390
+Fused (concat) Random Forest 2.854 (0.781)      2.589   2.861  -0.2% -0.112
+Fused (concat)       XGBoost 2.848 (0.656)      2.562   2.809  +1.4% -0.125
+Fused (concat)           SVR 2.800 (0.625)      2.618   2.861  -2.1% -0.058
+   Fused (PCA) Random Forest 2.904 (0.653)      2.611   2.848  +2.0% -0.157
+   Fused (PCA)       XGBoost 2.880 (0.588)      2.604   2.909  -1.0% -0.144
+   Fused (PCA)           SVR 2.837 (0.660)      2.617   2.918  -2.8% -0.089
+
+100 m, split = blocks
+         input         model    tuned RMSE inner RMSE untuned change     R2
+     Vibration Random Forest 2.887 (0.703)      2.890   2.890  -0.1% +0.103
+     Vibration       XGBoost 2.957 (0.504)      2.896   3.143  -5.9% -0.044
+     Vibration           SVR 2.861 (0.951)      2.870   2.868  -0.2% +0.158
+         Image Random Forest 2.759 (0.752)      2.784   2.770  -0.4% +0.173
+         Image       XGBoost 2.752 (0.770)      2.831   2.817  -2.3% +0.173
+         Image           SVR 2.898 (0.842)      2.879   2.922  -0.8% +0.118
+Fused (concat) Random Forest 2.672 (0.769)      2.727   2.709  -1.4% +0.241
+Fused (concat)       XGBoost 2.508 (0.771)      2.728   2.560  -2.0% +0.326
+Fused (concat)           SVR 2.998 (0.535)      2.728   2.761  +8.6% -0.027
+   Fused (PCA) Random Forest 2.708 (0.844)      2.772   2.786  -2.8% +0.236
+   Fused (PCA)       XGBoost 2.804 (0.808)      2.777   2.802  +0.1% +0.165
+   Fused (PCA)           SVR 2.903 (0.833)      2.775   2.814  +3.2% +0.115
+
+100 m, split = location
+         input         model    tuned RMSE inner RMSE untuned change     R2
+     Vibration Random Forest 2.871 (1.403)      2.804   2.907  -1.2% -0.007
+     Vibration       XGBoost 2.904 (1.319)      2.799   3.033  -4.3% -0.086
+     Vibration           SVR 2.975 (1.495)      2.776   2.988  -0.4% -0.091
+         Image Random Forest 2.859 (1.521)      2.687   2.790  +2.5% +0.028
+         Image       XGBoost 2.979 (1.613)      2.724   3.003  -0.8% -0.074
+         Image           SVR 2.894 (1.484)      2.816   3.033  -4.6% +0.001
+Fused (concat) Random Forest 2.717 (1.436)      2.613   2.690  +1.0% +0.120
+Fused (concat)       XGBoost 2.681 (1.482)      2.574   2.819  -4.9% +0.151
+Fused (concat)           SVR 2.902 (1.313)      2.668   2.924  -0.8% -0.084
+   Fused (PCA) Random Forest 2.979 (1.253)      2.668   2.961  +0.6% -0.131
+   Fused (PCA)       XGBoost 3.379 (1.136)      2.676   3.336  +1.3% -0.625
+   Fused (PCA)           SVR 2.958 (1.325)      2.689   3.083  -4.1% -0.119
+
+Saved output/models/tuned_results_folds.csv, tuned_results_summary.csv, tuned_best_params.csv
+----------------------------------------------------------------------------------------------------
+STAGE 7b - MLP, 30 candidate settings per input x outer fold (chosen on validation blocks), 3 seeds averaged   (device: mps)
+----------------------------------------------------------------------------------------------------
+Estimated run time (device mps; one 5-epoch run timed per input, ~60 epochs assumed per training, 30 candidates + 3 seeds per outer fold):
+    folds loaded from output/models/folds_10m.csv (same as step 11)
+   10 m:  114.2 min  (9 outer folds x 3 inputs)
+    folds loaded from output/models/folds_100m.csv (same as step 11)
+  100 m:    7.1 min  (9 outer folds x 3 inputs)
+  total :  121.3 min (~2.0 h; splits: blocks, location). Treat as +-50%.
+    folds loaded from output/models/folds_10m.csv (same as step 11)
+
+=== 10 m: 2,587 rows; outer splits: blocks (5 folds), location (4 folds)
+    [blocks  ] Vibration       fold 1: best #24 3x277 drop 0.36 lr 7.9e-04 wd 6.6e-06  epochs [34, 15, 26]  RMSE 2.394   [total 2 min]
+    [blocks  ] Vibration       fold 2: best #8 1x79 drop 0.18 lr 8.7e-04 wd 3.7e-06  epochs [59, 61, 39]  RMSE 2.555   [total 5 min]
+    [blocks  ] Vibration       fold 3: best #7 2x49 drop 0.34 lr 3.1e-03 wd 8.0e-04  epochs [13, 24, 9]  RMSE 2.429   [total 6 min]
+    [blocks  ] Vibration       fold 4: best #7 2x49 drop 0.34 lr 3.1e-03 wd 8.0e-04  epochs [2, 2, 1]  RMSE 2.659   [total 7 min]
+    [blocks  ] Vibration       fold 5: best #2 3x479 drop 0.38 lr 3.7e-03 wd 2.4e-06  epochs [7, 24, 17]  RMSE 3.126   [total 8 min]
+    [blocks  ] Vibration       MLP RMSE 2.633 +- 0.295  R2 +0.280   (8.5 min)
+    [blocks  ] Image           fold 1: best #11 2x94 drop 0.14 lr 2.3e-03 wd 2.6e-06  epochs [2, 2, 14]  RMSE 2.600   [total 10 min]
+    [blocks  ] Image           fold 2: best #24 3x277 drop 0.36 lr 7.9e-04 wd 6.6e-06  epochs [2, 1, 3]  RMSE 2.712   [total 11 min]
+    [blocks  ] Image           fold 3: best #28 3x40 drop 0.21 lr 1.2e-04 wd 3.0e-05  epochs [13, 12, 11]  RMSE 2.699   [total 12 min]
+    [blocks  ] Image           fold 4: best #28 3x40 drop 0.21 lr 1.2e-04 wd 3.0e-05  epochs [10, 10, 10]  RMSE 2.719   [total 13 min]
+    [blocks  ] Image           fold 5: best #24 3x277 drop 0.36 lr 7.9e-04 wd 6.6e-06  epochs [3, 29, 13]  RMSE 3.530   [total 14 min]
+    [blocks  ] Image           MLP RMSE 2.852 +- 0.382  R2 +0.157   (5.7 min)
+    [blocks  ] Fused (concat)  fold 1: best #25 1x391 drop 0.23 lr 2.5e-04 wd 8.3e-06  epochs [12, 11, 12]  RMSE 2.294   [total 15 min]
+    [blocks  ] Fused (concat)  fold 2: best #26 1x159 drop 0.09 lr 5.2e-03 wd 1.9e-04  epochs [4, 3, 3]  RMSE 2.474   [total 17 min]
+    [blocks  ] Fused (concat)  fold 3: best #30 1x416 drop 0.29 lr 4.9e-04 wd 5.9e-05  epochs [7, 7, 6]  RMSE 2.493   [total 18 min]
+    [blocks  ] Fused (concat)  fold 4: best #28 3x40 drop 0.21 lr 1.2e-04 wd 3.0e-05  epochs [14, 15, 16]  RMSE 2.618   [total 19 min]
+    [blocks  ] Fused (concat)  fold 5: best #2 3x479 drop 0.38 lr 3.7e-03 wd 2.4e-06  epochs [39, 4, 5]  RMSE 3.208   [total 21 min]
+    [blocks  ] Fused (concat)  MLP RMSE 2.617 +- 0.350  R2 +0.289   (6.6 min)
+    [location] Vibration       fold 1: best #24 3x277 drop 0.36 lr 7.9e-04 wd 6.6e-06  epochs [27, 16, 12]  RMSE 2.255   [total 22 min]
+    [location] Vibration       fold 2: best #2 3x479 drop 0.38 lr 3.7e-03 wd 2.4e-06  epochs [43, 24, 18]  RMSE 3.660   [total 25 min]
+    [location] Vibration       fold 3: best #7 2x49 drop 0.34 lr 3.1e-03 wd 8.0e-04  epochs [2, 10, 7]  RMSE 2.873   [total 26 min]
+    [location] Vibration       fold 4: best #2 3x479 drop 0.38 lr 3.7e-03 wd 2.4e-06  epochs [9, 4, 29]  RMSE 2.331   [total 28 min]
+    [location] Vibration       MLP RMSE 2.780 +- 0.648  R2 -0.045   (7.1 min)
+    [location] Image           fold 1: best #16 3x35 drop 0.22 lr 2.7e-04 wd 1.7e-05  epochs [18, 16, 16]  RMSE 2.621   [total 29 min]
+    [location] Image           fold 2: best #3 3x89 drop 0.46 lr 1.9e-03 wd 2.9e-04  epochs [3, 18, 11]  RMSE 4.066   [total 30 min]
+    [location] Image           fold 3: best #20 2x237 drop 0.23 lr 2.1e-04 wd 3.2e-05  epochs [2, 3, 3]  RMSE 3.835   [total 31 min]
+    [location] Image           fold 4: best #7 2x49 drop 0.34 lr 3.1e-03 wd 8.0e-04  epochs [10, 21, 28]  RMSE 2.690   [total 32 min]
+    [location] Image           MLP RMSE 3.303 +- 0.754  R2 -0.521   (4.5 min)
+    [location] Fused (concat)  fold 1: best #3 3x89 drop 0.46 lr 1.9e-03 wd 2.9e-04  epochs [15, 16, 5]  RMSE 2.261   [total 33 min]
+    [location] Fused (concat)  fold 2: best #5 3x184 drop 0.38 lr 5.1e-04 wd 8.2e-04  epochs [2, 2, 3]  RMSE 3.667   [total 34 min]
+    [location] Fused (concat)  fold 3: best #3 3x89 drop 0.46 lr 1.9e-03 wd 2.9e-04  epochs [2, 3, 2]  RMSE 2.963   [total 36 min]
+    [location] Fused (concat)  fold 4: best #28 3x40 drop 0.21 lr 1.2e-04 wd 3.0e-05  epochs [12, 13, 15]  RMSE 2.175   [total 37 min]
+    [location] Fused (concat)  MLP RMSE 2.766 +- 0.697  R2 -0.028   (4.5 min)
+    folds loaded from output/models/folds_100m.csv (same as step 11)
+
+=== 100 m: 255 rows; outer splits: blocks (5 folds), location (4 folds)
+    [blocks  ] Vibration       fold 1: best #8 1x79 drop 0.18 lr 8.7e-04 wd 3.7e-06  epochs [2, 1, 4]  RMSE 3.613   [total 37 min]
+    [blocks  ] Vibration       fold 2: best #2 3x479 drop 0.38 lr 3.7e-03 wd 2.4e-06  epochs [43, 33, 51]  RMSE 3.751   [total 37 min]
+    [blocks  ] Vibration       fold 3: best #18 3x201 drop 0.28 lr 3.7e-03 wd 9.8e-05  epochs [3, 3, 3]  RMSE 2.797   [total 38 min]
+    [blocks  ] Vibration       fold 4: best #18 3x201 drop 0.28 lr 3.7e-03 wd 9.8e-05  epochs [2, 2, 2]  RMSE 3.416   [total 38 min]
+    [blocks  ] Vibration       fold 5: best #2 3x479 drop 0.38 lr 3.7e-03 wd 2.4e-06  epochs [37, 58, 3]  RMSE 2.484   [total 38 min]
+    [blocks  ] Vibration       MLP RMSE 3.212 +- 0.547  R2 -0.196   (1.1 min)
+    [blocks  ] Image           fold 1: best #26 1x159 drop 0.09 lr 5.2e-03 wd 1.9e-04  epochs [12, 5, 7]  RMSE 3.860   [total 38 min]
+    [blocks  ] Image           fold 2: best #13 2x279 drop 0.23 lr 1.4e-03 wd 2.6e-06  epochs [9, 11, 22]  RMSE 3.315   [total 38 min]
+    [blocks  ] Image           fold 3: best #8 1x79 drop 0.18 lr 8.7e-04 wd 3.7e-06  epochs [1, 1, 1]  RMSE 2.431   [total 38 min]
+    [blocks  ] Image           fold 4: best #15 1x186 drop 0.28 lr 1.3e-03 wd 8.2e-06  epochs [1, 3, 13]  RMSE 3.198   [total 39 min]
+    [blocks  ] Image           fold 5: best #9 2x120 drop 0.11 lr 2.2e-03 wd 2.0e-05  epochs [1, 1, 1]  RMSE 2.262   [total 39 min]
+    [blocks  ] Image           MLP RMSE 3.013 +- 0.661  R2 -0.036   (0.8 min)
+    [blocks  ] Fused (concat)  fold 1: best #22 1x184 drop 0.18 lr 1.5e-04 wd 2.3e-06  epochs [33, 33, 31]  RMSE 3.342   [total 39 min]
+    [blocks  ] Fused (concat)  fold 2: best #2 3x479 drop 0.38 lr 3.7e-03 wd 2.4e-06  epochs [14, 9, 20]  RMSE 3.168   [total 39 min]
+    [blocks  ] Fused (concat)  fold 3: best #16 3x35 drop 0.22 lr 2.7e-04 wd 1.7e-05  epochs [64, 68, 67]  RMSE 2.395   [total 40 min]
+    [blocks  ] Fused (concat)  fold 4: best #2 3x479 drop 0.38 lr 3.7e-03 wd 2.4e-06  epochs [2, 4, 18]  RMSE 2.700   [total 40 min]
+    [blocks  ] Fused (concat)  fold 5: best #2 3x479 drop 0.38 lr 3.7e-03 wd 2.4e-06  epochs [2, 3, 16]  RMSE 1.901   [total 40 min]
+    [blocks  ] Fused (concat)  MLP RMSE 2.701 +- 0.584  R2 +0.185   (1.2 min)
+    [location] Vibration       fold 1: best #8 1x79 drop 0.18 lr 8.7e-04 wd 3.7e-06  epochs [18, 9, 4]  RMSE 2.056   [total 40 min]
+    [location] Vibration       fold 2: best #12 3x56 drop 0.00 lr 3.7e-03 wd 9.9e-05  epochs [9, 9, 2]  RMSE 2.995   [total 40 min]
+    [location] Vibration       fold 3: best #2 3x479 drop 0.38 lr 3.7e-03 wd 2.4e-06  epochs [1, 1, 1]  RMSE 4.993   [total 40 min]
+    [location] Vibration       fold 4: best #18 3x201 drop 0.28 lr 3.7e-03 wd 9.8e-05  epochs [3, 3, 3]  RMSE 3.301   [total 41 min]
+    [location] Vibration       MLP RMSE 3.336 +- 1.225  R2 -0.517   (0.7 min)
+    [location] Image           fold 1: best #14 3x44 drop 0.33 lr 8.8e-04 wd 5.0e-05  epochs [54, 11, 8]  RMSE 1.519   [total 41 min]
+    [location] Image           fold 2: best #22 1x184 drop 0.18 lr 1.5e-04 wd 2.3e-06  epochs [2, 1, 1]  RMSE 3.027   [total 41 min]
+    [location] Image           fold 3: best #20 2x237 drop 0.23 lr 2.1e-04 wd 3.2e-05  epochs [7, 7, 6]  RMSE 4.694   [total 41 min]
+    [location] Image           fold 4: best #5 3x184 drop 0.38 lr 5.1e-04 wd 8.2e-04  epochs [49, 26, 57]  RMSE 1.899   [total 41 min]
+    [location] Image           MLP RMSE 2.785 +- 1.425  R2 +0.075   (0.8 min)
+    [location] Fused (concat)  fold 1: best #2 3x479 drop 0.38 lr 3.7e-03 wd 2.4e-06  epochs [3, 3, 3]  RMSE 1.381   [total 42 min]
+    [location] Fused (concat)  fold 2: best #18 3x201 drop 0.28 lr 3.7e-03 wd 9.8e-05  epochs [4, 2, 3]  RMSE 2.744   [total 42 min]
+    [location] Fused (concat)  fold 3: best #2 3x479 drop 0.38 lr 3.7e-03 wd 2.4e-06  epochs [4, 8, 4]  RMSE 4.525   [total 42 min]
+    [location] Fused (concat)  fold 4: best #18 3x201 drop 0.28 lr 3.7e-03 wd 9.8e-05  epochs [13, 79, 35]  RMSE 2.257   [total 43 min]
+    [location] Fused (concat)  MLP RMSE 2.727 +- 1.325  R2 +0.094   (1.2 min)
+
+====================================================================================================
+MLP vs the best tuned classical model per input (mean RMSE over outer folds)
+====================================================================================================
+ 10 m blocks   Vibration       MLP 2.633 (0.295)  R2 +0.281  | best tuned classical: XGBoost 2.582
+ 10 m blocks   Image           MLP 2.852 (0.382)  R2 +0.157  | best tuned classical: XGBoost 2.812
+ 10 m blocks   Fused (concat)  MLP 2.617 (0.350)  R2 +0.289  | best tuned classical: XGBoost 2.562
+ 10 m location Vibration       MLP 2.780 (0.648)  R2 -0.045  | best tuned classical: XGBoost 2.758
+ 10 m location Image           MLP 3.303 (0.754)  R2 -0.521  | best tuned classical: XGBoost 3.179
+ 10 m location Fused (concat)  MLP 2.766 (0.697)  R2 -0.028  | best tuned classical: SVR 2.800
+100 m blocks   Vibration       MLP 3.212 (0.547)  R2 -0.196  | best tuned classical: SVR 2.861
+100 m blocks   Image           MLP 3.013 (0.661)  R2 -0.036  | best tuned classical: XGBoost 2.752
+100 m blocks   Fused (concat)  MLP 2.701 (0.584)  R2 +0.185  | best tuned classical: XGBoost 2.508
+100 m location Vibration       MLP 3.336 (1.225)  R2 -0.517  | best tuned classical: Random Forest 2.871
+100 m location Image           MLP 2.785 (1.425)  R2 +0.075  | best tuned classical: Random Forest 2.859
+100 m location Fused (concat)  MLP 2.727 (1.325)  R2 +0.094  | best tuned classical: XGBoost 2.681
+
+Appended MLP rows to output/models/tuned_results_folds.csv, output/models/tuned_results_summary.csv, output/models/tuned_best_params.csv
+--------------------------------------------------------------------------------------------------------
+STAGE 8a - final comparison: best tuned model per input, mean (SD) over outer folds
+--------------------------------------------------------------------------------------------------------
+
+10 m, split = blocks
+            input best model    from          RMSE           MAE             R2     r
+        Mean only          - step 11 3.139 (0.331) 2.245 (0.091) -0.023 (0.031)     -
+        Vibration    XGBoost step 16 2.582 (0.292) 1.728 (0.148) +0.307 (0.062) 0.558
+            Image    XGBoost step 16 2.812 (0.374) 1.896 (0.151) +0.181 (0.082) 0.448
+   Fused (concat)    XGBoost step 16 2.562 (0.355) 1.703 (0.149) +0.319 (0.089) 0.570
+      Fused (PCA)        SVR step 16 2.608 (0.330) 1.646 (0.156) +0.296 (0.053) 0.566
+Fused (attention)  Attention step 15 2.616 (0.336) 1.720 (0.150) +0.289 (0.081) 0.549
+
+10 m, split = location
+            input best model              from          RMSE           MAE             R2     r
+        Mean only          -           step 11 3.336 (0.806) 2.470 (0.436) -0.499 (0.348)     -
+        Vibration      Ridge step 11 (RidgeCV) 2.748 (0.656) 1.840 (0.339) -0.017 (0.256) 0.375
+            Image      Ridge step 11 (RidgeCV) 3.153 (0.836) 2.358 (0.820) -0.378 (0.624) 0.139
+   Fused (concat)      Ridge step 11 (RidgeCV) 2.743 (0.671) 1.895 (0.393) -0.022 (0.325) 0.364
+      Fused (PCA)      Ridge step 11 (RidgeCV) 2.797 (0.667) 1.889 (0.355) -0.056 (0.264) 0.331
+Fused (attention)  Attention           step 15 2.929 (0.628) 2.144 (0.434) -0.188 (0.392) 0.290
+
+100 m, split = blocks
+            input    best model              from          RMSE           MAE             R2     r
+        Mean only             -           step 11 3.181 (0.679) 2.188 (0.338) -0.119 (0.241)     -
+        Vibration         Ridge step 11 (RidgeCV) 2.851 (0.771) 1.648 (0.286) +0.140 (0.080) 0.456
+            Image       XGBoost           step 16 2.752 (0.770) 1.715 (0.278) +0.173 (0.215) 0.474
+   Fused (concat)       XGBoost           step 16 2.508 (0.771) 1.497 (0.331) +0.326 (0.157) 0.600
+      Fused (PCA) Random Forest           step 16 2.709 (0.844) 1.567 (0.434) +0.236 (0.099) 0.514
+Fused (attention)     Attention           step 15 2.790 (0.604) 1.581 (0.234) +0.135 (0.209) 0.482
+
+100 m, split = location
+            input    best model              from          RMSE           MAE             R2     r
+        Mean only             -           step 11 3.334 (1.085) 2.401 (0.726) -0.497 (0.319)     -
+        Vibration Random Forest           step 16 2.871 (1.403) 1.731 (0.659) -0.007 (0.090) 0.350
+            Image           MLP           step 17 2.785 (1.425) 2.124 (1.197) +0.075 (0.164) 0.435
+   Fused (concat)       XGBoost           step 16 2.681 (1.483) 1.957 (1.104) +0.151 (0.187) 0.429
+      Fused (PCA)         Ridge step 11 (RidgeCV) 2.930 (1.303) 1.898 (0.564) -0.071 (0.125) 0.359
+Fused (attention)     Attention           step 15 2.769 (1.415) 2.026 (1.111) +0.083 (0.125) 0.412
+
+--------------------------------------------------------------------------------------------------------
+FUSION TEST: best fused vs best single-modality input (same outer folds)
+--------------------------------------------------------------------------------------------------------
+    folds loaded from output/models/folds_10m.csv (same as step 11)
+  regenerating out-of-fold predictions: 10 m blocks Fused (concat) / XGBoost ... done (256 s; max |refit - logged| fold RMSE = 0.006)
+  regenerating out-of-fold predictions: 10 m blocks Vibration / XGBoost ... done (1 s; max |refit - logged| fold RMSE = 0.003)
+  regenerating out-of-fold predictions: 10 m location Fused (concat) / Ridge ... done (7 s; max |refit - logged| fold RMSE = 0.000)
+  regenerating out-of-fold predictions: 10 m location Vibration / Ridge ... done (0 s; max |refit - logged| fold RMSE = 0.000)
+    folds loaded from output/models/folds_100m.csv (same as step 11)
+  regenerating out-of-fold predictions: 100 m blocks Fused (concat) / XGBoost ... done (95 s; max |refit - logged| fold RMSE = 0.010)
+  regenerating out-of-fold predictions: 100 m blocks Image / XGBoost ... done (60 s; max |refit - logged| fold RMSE = 0.017)
+  regenerating out-of-fold predictions: 100 m location Fused (concat) / XGBoost ... done (54 s; max |refit - logged| fold RMSE = 0.003)
+  regenerating out-of-fold predictions: 100 m location Image / MLP ... done (5 s; max |refit - logged| fold RMSE = 0.151)
+    [warn] refit differs from the logged run by up to 0.151 m/km (GPU/MPS or a changed setting); part (b) uses the refit predictions, part (a) the logged scores
+
+10 m, blocks:  Fused (concat) / XGBoost  vs  Vibration / XGBoost
+   fold means      : fused 2.562, single 2.582, Mean only 3.139
+   (a) per fold    : fused - single = -0.173 -0.038 +0.008 +0.035 +0.066  -> mean -0.021 (SD 0.094); fusion wins 2/5 folds
+   (b) bootstrap   : out-of-fold RMSE fused 2.580, single 2.593, Mean only 3.154
+                     fused - single = -0.013, 95% CI [-0.078, +0.047]  -> no clear difference (CI includes 0)
+                     best (Fused (concat) / XGBoost) - Mean only = -0.573, 95% CI [-0.706, -0.431]  -> beats Mean only
+
+10 m, location:  Fused (concat) / Ridge  vs  Vibration / Ridge
+   fold means      : fused 2.743, single 2.748, Mean only 3.336
+   (a) per fold    : fused - single = -0.052 -0.056 +0.123 -0.037  -> mean -0.005 (SD 0.086); fusion wins 3/4 folds
+   (b) bootstrap   : out-of-fold RMSE fused 2.774, single 2.777, Mean only 3.326
+                     fused - single = -0.003, 95% CI [-0.046, +0.043]  -> no clear difference (CI includes 0)
+                     best (Fused (concat) / Ridge) - Mean only = -0.552, 95% CI [-0.683, -0.391]  -> beats Mean only
+
+100 m, blocks:  Fused (concat) / XGBoost  vs  Image / XGBoost
+   fold means      : fused 2.508, single 2.752, Mean only 3.181
+   (a) per fold    : fused - single = -0.275 -0.185 -0.170 -0.317 -0.274  -> mean -0.244 (SD 0.063); fusion wins 5/5 folds
+   (b) bootstrap   : out-of-fold RMSE fused 2.597, single 2.830, Mean only 3.238
+                     fused - single = -0.233, 95% CI [-0.323, -0.144]  -> fusion better (CI below 0)
+                     best (Fused (concat) / XGBoost) - Mean only = -0.641, 95% CI [-0.932, -0.351]  -> beats Mean only
+
+100 m, location:  Fused (concat) / XGBoost  vs  Image / MLP
+   fold means      : fused 2.681, single 2.785, Mean only 3.334
+   (a) per fold    : fused - single = +0.078 -0.300 +0.067 -0.262  -> mean -0.104 (SD 0.205); fusion wins 2/4 folds
+   (b) bootstrap   : out-of-fold RMSE fused 2.958, single 2.993, Mean only 3.381
+                     fused - single = -0.035, 95% CI [-0.189, +0.121]  -> no clear difference (CI includes 0)
+                     best (Fused (concat) / XGBoost) - Mean only = -0.423, 95% CI [-0.647, -0.211]  -> beats Mean only
+
+--------------------------------------------------------------------------------------------------------
+Saved output/final/final_comparison.csv, fusion_test.csv, oof_*m.csv, fusion_rmse_difference.png
+Done in 8.0 min
+----------------------------------------------------------------------------------------------------
+STAGE 8b - ablation: remove one feature group at a time, same model, settings and folds
+----------------------------------------------------------------------------------------------------
+    folds loaded from output/models/folds_10m.csv (same as step 11)
+
+=== 10 m, blocks: Fused (concat) / XGBoost  (step 19 best fused model)
+    groups: time-domain vibration 18, frequency + wavelet 11, speed 1, quality indicators 3, image 1280
+    full model            RMSE 2.561 +- 0.354  (1313 features, 257 s)
+    no image                RMSE 2.595  change +0.035 (SD 0.097), worse in 3/5 folds, 95% CI [-0.032, +0.091] -> group no clear effect  (5 s)
+    no time-domain vibration RMSE 2.628  change +0.068 (SD 0.047), worse in 5/5 folds, 95% CI [+0.028, +0.100] -> group helps  (261 s)
+    no frequency + wavelet  RMSE 2.559  change -0.002 (SD 0.016), worse in 2/5 folds, 95% CI [-0.018, +0.014] -> group no clear effect  (257 s)
+    no quality indicators   RMSE 2.566  change +0.006 (SD 0.025), worse in 2/5 folds, 95% CI [-0.010, +0.021] -> group no clear effect  (259 s)
+    no speed                RMSE 2.647  change +0.086 (SD 0.021), worse in 5/5 folds, 95% CI [+0.033, +0.140] -> group helps  (263 s)
+    folds loaded from output/models/folds_100m.csv (same as step 11)
+
+=== 100 m, blocks: Fused (concat) / XGBoost  (step 19 best fused model)
+    groups: time-domain vibration 18, frequency + wavelet 11, speed 1, quality indicators 3, image 1280
+    full model            RMSE 2.504 +- 0.770  (1313 features, 95 s)
+    no image                RMSE 3.099  change +0.595 (SD 0.762), worse in 4/5 folds, 95% CI [+0.064, +1.058] -> group helps  (2 s)
+    no time-domain vibration RMSE 2.613  change +0.109 (SD 0.049), worse in 5/5 folds, 95% CI [+0.039, +0.190] -> group helps  (92 s)
+    no frequency + wavelet  RMSE 2.547  change +0.043 (SD 0.087), worse in 4/5 folds, 95% CI [+0.001, +0.118] -> group helps  (94 s)
+    no quality indicators   RMSE 2.522  change +0.018 (SD 0.054), worse in 4/5 folds, 95% CI [-0.030, +0.078] -> group no clear effect  (95 s)
+    no speed                RMSE 2.580  change +0.076 (SD 0.079), worse in 4/5 folds, 95% CI [+0.027, +0.154] -> group helps  (95 s)
+
+----------------------------------------------------------------------------------------------------
+Saved output/final/ablation.csv and ablation_rmse_change.png   (29.6 min)
+----------------------------------------------------------------------------------------------------
+STAGE 8c - robustness: occlusion, strata, attention gate, degradation
+----------------------------------------------------------------------------------------------------
+[occlusion] 4,244 linked images, 4,244 cached, 0 to run
+[occlusion] 343 of 4,244 images occluded (8.1%; > 20% of the crop covered by vehicles); 20 example images saved to output/final/occlusion_examples/
+    folds loaded from output/models/folds_10m.csv (same as step 11)
+   out-of-fold predictions: 10 m blocks Vibration / XGBoost ... 1 s
+   out-of-fold predictions: 10 m blocks Image / XGBoost ... 503 s
+   out-of-fold predictions: 10 m blocks Fused (concat) / XGBoost ... 258 s
+   out-of-fold predictions: 10 m blocks Mean only / - ... 0 s
+
+=== 10 m, blocks: vibration = Vibration / XGBoost; image = Image / XGBoost; fused = Fused (concat) / XGBoost; attention = Fused (attention) / Attention; mean only = Mean only
+   readings             low (<= 19 readings)             n=  953  vibration 2.584  image 2.652  fused 2.507  attention 2.572  mean only 2.960  | gate 0.51
+   readings             middle (19-24 readings)          n=  901  vibration 2.325  image 2.510  fused 2.283  attention 2.318  mean only 2.787  | gate 0.51
+   readings             high (> 24 readings)             n=  733  vibration 2.900  image 3.383  fused 2.987  attention 3.044  mean only 3.764  | gate 0.50
+   speed quality ratio  < 0.8                            n=   15  vibration 5.971  image 5.994  fused 5.765  attention 5.460  mean only 6.658  | gate 0.48
+   speed quality ratio  0.8 - < 1.0                      n=    1  vibration 11.191  image 11.527  fused 10.716  attention 11.274  mean only 13.413  | gate 0.50
+   speed quality ratio  = 1.0                            n=2,571  vibration 2.552  image 2.796  fused 2.542  attention 2.599  mean only 3.111  | gate 0.51
+   alignment error      low (<= 1.5 m)                   n=  863  vibration 2.558  image 2.770  fused 2.566  attention 2.622  mean only 3.176  | gate 0.51
+   alignment error      middle (1.5-3.2 m)               n=  862  vibration 2.600  image 2.875  fused 2.618  attention 2.646  mean only 3.117  | gate 0.51
+   alignment error      high (> 3.2 m)                   n=  862  vibration 2.622  image 2.855  fused 2.556  attention 2.632  mean only 3.167  | gate 0.51
+   occlusion            clear                            n=2,413  vibration 2.486  image 2.735  fused 2.475  attention 2.526  mean only 3.045  | gate 0.51
+   occlusion            occluded                         n=  174  vibration 3.783  image 3.950  fused 3.749  attention 3.819  mean only 4.389  | gate 0.49
+    folds loaded from output/models/folds_100m.csv (same as step 11)
+   out-of-fold predictions: 100 m blocks Vibration / Ridge ... 0 s
+   out-of-fold predictions: 100 m blocks Image / XGBoost ... 60 s
+   out-of-fold predictions: 100 m blocks Fused (concat) / XGBoost ... 95 s
+   out-of-fold predictions: 100 m blocks Mean only / - ... 0 s
+
+=== 100 m, blocks: vibration = Vibration / Ridge; image = Image / XGBoost; fused = Fused (concat) / XGBoost; attention = Fused (attention) / Attention; mean only = Mean only
+   readings             low (<= 196 readings)            n=   89  vibration 3.871  image 3.491  fused 3.338  attention 3.682  mean only 3.895  | gate 0.50
+   readings             middle (196-230 readings)        n=   82  vibration 2.007  image 1.981  fused 1.778  attention 1.961  mean only 2.419  | gate 0.50
+   readings             high (> 230 readings)            n=   84  vibration 2.513  image 2.751  fused 2.363  attention 2.528  mean only 3.169  | gate 0.50
+   speed quality ratio  < 0.8                            n=    2  vibration 3.256  image 5.281  fused 4.424  attention 4.414  mean only 4.502  | gate 0.49
+   speed quality ratio  0.8 - < 1.0                      n=    5  vibration 5.884  image 3.938  fused 3.586  attention 5.518  mean only 5.775  | gate 0.48
+   speed quality ratio  = 1.0                            n=  248  vibration 2.840  image 2.774  fused 2.553  attention 2.744  mean only 3.154  | gate 0.50
+   alignment error      low (<= 1.4 m)                   n=   85  vibration 2.994  image 2.878  fused 2.664  attention 2.961  mean only 3.365  | gate 0.50
+   alignment error      middle (1.4-3.1 m)               n=   85  vibration 3.531  image 3.159  fused 2.980  attention 3.319  mean only 3.560  | gate 0.50
+   alignment error      high (> 3.1 m)                   n=   85  vibration 2.094  image 2.401  fused 2.062  attention 2.108  mean only 2.732  | gate 0.51
+   occlusion            clear                            n=  234  vibration 2.599  image 2.660  fused 2.449  attention 2.573  mean only 2.964  | gate 0.50
+   occlusion            occluded                         n=   21  vibration 5.405  image 4.290  fused 3.880  attention 4.925  mean only 5.422  | gate 0.49
+
+[degradation] embedding 4,244 images x 3 degradations (cached afterwards)
+   10 m blocks image  Image / XGBoost: clean 2.833; darker 2.862, low contrast 2.872, noise 3.490   (506 s)
+   10 m blocks fused  Fused (concat) / XGBoost: clean 2.580; darker 2.598, low contrast 2.587, noise 3.016   (258 s)
+   100 m blocks image  Image / XGBoost: clean 2.830; darker 3.043, low contrast 3.059, noise 3.715   (60 s)
+   100 m blocks fused  Fused (concat) / XGBoost: clean 2.597; darker 2.899, low contrast 2.875, noise 3.704   (95 s)
+
+----------------------------------------------------------------------------------------------------
+Saved output/final/robustness.csv, occlusion.csv, occlusion_examples/ and robustness_readings.png, robustness_speed_quality_ratio.png, robustness_alignment_error.png, robustness_occlusion.png, robustness_degradation.png
+Done in 30.8 min
+------------------------------------------------------------------------------------------------
+STAGE 8d - SHAP (TreeExplainer) on out-of-fold test segments, spatial-block folds
+------------------------------------------------------------------------------------------------
+
+=== 10 m: XGBoost on Fused (concat)  (step 19's best fused model)
+    folds loaded from output/models/folds_10m.csv (same as step 11)
+    fold 1: 518 test segments, SHAP check |sum + base - prediction| <= 0.0000  (82 s)
+    fold 2: 517 test segments, SHAP check |sum + base - prediction| <= 0.0000  (83 s)
+    fold 3: 517 test segments, SHAP check |sum + base - prediction| <= 0.0000  (37 s)
+    fold 4: 517 test segments, SHAP check |sum + base - prediction| <= 0.0000  (40 s)
+    fold 5: 518 test segments, SHAP check |sum + base - prediction| <= 0.0000  (18 s)
+    out-of-fold RMSE 2.580 m/km; mean base value 5.41 m/km; 1313 features x 2,587 segments
+    importance share by modality and group:
+      modality  image                       1280 features   sum|SHAP|  72.0%   net  37.4%   per feature 0.0036
+      modality  quality                        3 features   sum|SHAP|   2.1%   net   5.4%   per feature 0.0456
+      modality  vibration                     30 features   sum|SHAP|  25.9%   net  57.2%   per feature 0.0552
+      detailed  frequency + wavelet           11 features   sum|SHAP|   1.1%   net   1.9%   per feature 0.0065
+      detailed  image embedding             1280 features   sum|SHAP|  72.0%   net  30.6%   per feature 0.0036
+      detailed  quality indicators             3 features   sum|SHAP|   2.1%   net   4.5%   per feature 0.0456
+      detailed  speed                          1 features   sum|SHAP|   6.5%   net  19.5%   per feature 0.4191
+      detailed  time-domain vibration         18 features   sum|SHAP|  18.2%   net  43.5%   per feature 0.0648
+    top 15 features:
+       1. speed_mean_ms              vibration mean|SHAP| 0.4191 (6.5%)
+       2. x_std                      vibration mean|SHAP| 0.2732 (4.3%)
+       3. z_std                      vibration mean|SHAP| 0.2057 (3.2%)
+       4. mag_p2p                    vibration mean|SHAP| 0.1662 (2.6%)
+       5. x_rms                      vibration mean|SHAP| 0.1202 (1.9%)
+       6. z_rms                      vibration mean|SHAP| 0.1091 (1.7%)
+       7. mag_absmax                 vibration mean|SHAP| 0.1006 (1.6%)
+       8. n_readings                 quality   mean|SHAP| 0.0690 (1.1%)
+       9. y_std                      vibration mean|SHAP| 0.0680 (1.1%)
+      10. alignment_error_m          quality   mean|SHAP| 0.0677 (1.1%)
+      11. img_1055                   image     mean|SHAP| 0.0617 (1.0%)
+      12. img_386                    image     mean|SHAP| 0.0527 (0.8%)
+      13. img_368                    image     mean|SHAP| 0.0461 (0.7%)
+      14. img_293                    image     mean|SHAP| 0.0443 (0.7%)
+      15. img_274                    image     mean|SHAP| 0.0414 (0.6%)
+
+=== 100 m: XGBoost on Fused (concat)  (step 19's best fused model)
+    folds loaded from output/models/folds_100m.csv (same as step 11)
+    fold 1: 51 test segments, SHAP check |sum + base - prediction| <= 0.0000  (22 s)
+    fold 2: 51 test segments, SHAP check |sum + base - prediction| <= 0.0000  (23 s)
+    fold 3: 51 test segments, SHAP check |sum + base - prediction| <= 0.0000  (10 s)
+    fold 4: 51 test segments, SHAP check |sum + base - prediction| <= 0.0000  (14 s)
+    fold 5: 51 test segments, SHAP check |sum + base - prediction| <= 0.0000  (27 s)
+    out-of-fold RMSE 2.597 m/km; mean base value 5.84 m/km; 1313 features x 255 segments
+    importance share by modality and group:
+      modality  image                       1280 features   sum|SHAP|  81.4%   net  59.8%   per feature 0.0035
+      modality  quality                        3 features   sum|SHAP|   0.9%   net   2.1%   per feature 0.0162
+      modality  vibration                     30 features   sum|SHAP|  17.8%   net  38.1%   per feature 0.0326
+      detailed  frequency + wavelet           11 features   sum|SHAP|   2.0%   net   4.6%   per feature 0.0099
+      detailed  image embedding             1280 features   sum|SHAP|  81.4%   net  56.0%   per feature 0.0035
+      detailed  quality indicators             3 features   sum|SHAP|   0.9%   net   1.9%   per feature 0.0162
+      detailed  speed                          1 features   sum|SHAP|   1.9%   net   5.8%   per feature 0.1051
+      detailed  time-domain vibration         18 features   sum|SHAP|  13.9%   net  31.7%   per feature 0.0425
+    top 15 features:
+       1. img_15                     image     mean|SHAP| 0.3068 (5.6%)
+       2. mag_min                    vibration mean|SHAP| 0.1234 (2.2%)
+       3. z_std                      vibration mean|SHAP| 0.1218 (2.2%)
+       4. x_std                      vibration mean|SHAP| 0.1216 (2.2%)
+       5. speed_mean_ms              vibration mean|SHAP| 0.1051 (1.9%)
+       6. img_920                    image     mean|SHAP| 0.0890 (1.6%)
+       7. img_127                    image     mean|SHAP| 0.0870 (1.6%)
+       8. mag_p2p                    vibration mean|SHAP| 0.0811 (1.5%)
+       9. img_359                    image     mean|SHAP| 0.0620 (1.1%)
+      10. x_rms                      vibration mean|SHAP| 0.0595 (1.1%)
+      11. y_std                      vibration mean|SHAP| 0.0591 (1.1%)
+      12. mag_band_1_3_energy        vibration mean|SHAP| 0.0584 (1.1%)
+      13. img_219                    image     mean|SHAP| 0.0505 (0.9%)
+      14. img_752                    image     mean|SHAP| 0.0500 (0.9%)
+      15. z_rms                      vibration mean|SHAP| 0.0455 (0.8%)
+
+------------------------------------------------------------------------------------------------
+Saved output/final/shap_groups.csv, shap_top15.csv, shap_values_*m.parquet, shap_summary_10m.png, shap_summary_100m.png, shap_groups.png, shap_top15.png
+Done in 6.0 min
+----------------------------------------------------------------------------------------------------
+STAGE 8e - error analysis of Fused (concat) / XGBoost at 10 m (blocks split, out-of-fold)
+----------------------------------------------------------------------------------------------------
+2,587 segments: RMSE 2.580, MAE 1.704, mean signed error +0.043 m/km; Mean only RMSE 3.154
+IRI bands used (confirm with the supervisor): good 0-4, fair 4-6, poor 6-10, bad > 10
+
+by IRI range:
+   good (0-4)             n= 1,013 (39.2%)  mean IRI  2.98  RMSE  1.78  MAE  1.42  signed +1.37   (Mean only RMSE  2.54)
+   fair (4-6)             n=   743 (28.7%)  mean IRI  4.93  RMSE  1.47  MAE  1.15  signed +0.50   (Mean only RMSE  0.77)
+   poor (6-10)            n=   665 (25.7%)  mean IRI  7.50  RMSE  2.00  MAE  1.56  signed -0.86   (Mean only RMSE  2.35)
+   bad (> 10)             n=   166 ( 6.4%)  mean IRI 14.22  RMSE  7.67  MAE  6.50  signed -6.48   (Mean only RMSE  9.53)
+
+by surface:
+   unknown                n= 2,587 (100.0%)  mean IRI  5.42  RMSE  2.58  MAE  1.70  signed +0.04   (Mean only RMSE  3.15)
+
+by location:
+   1                      n= 1,080 (41.7%)  mean IRI  4.99  RMSE  2.23  MAE  1.51  signed -0.05   (Mean only RMSE  2.64)
+   2                      n=   564 (21.8%)  mean IRI  7.22  RMSE  3.37  MAE  2.31  signed -0.27   (Mean only RMSE  4.27)
+   3                      n=   661 (25.6%)  mean IRI  3.86  RMSE  2.55  MAE  1.59  signed +0.51   (Mean only RMSE  2.96)
+   4                      n=   282 (10.9%)  mean IRI  7.17  RMSE  2.03  MAE  1.49  signed -0.09   (Mean only RMSE  2.75)
+
+by lane:
+   loc1 L1                n=   537 (20.8%)  mean IRI  4.94  RMSE  1.98  MAE  1.34  signed -0.04   (Mean only RMSE  2.60)
+   loc1 R1                n=   543 (21.0%)  mean IRI  5.04  RMSE  2.45  MAE  1.68  signed -0.06   (Mean only RMSE  2.67)
+   loc2 L1                n=   284 (11.0%)  mean IRI  7.40  RMSE  3.47  MAE  2.31  signed -0.31   (Mean only RMSE  4.55)
+   loc2 R1                n=   280 (10.8%)  mean IRI  7.03  RMSE  3.26  MAE  2.32  signed -0.23   (Mean only RMSE  3.97)
+   loc3 L1                n=    52 ( 2.0%)  mean IRI  3.57  RMSE  1.66  MAE  1.34  signed +0.98   (Mean only RMSE  2.18)
+   loc3 L2                n=   304 (11.8%)  mean IRI  4.13  RMSE  2.79  MAE  1.70  signed +0.36   (Mean only RMSE  3.15)
+   loc3 R2                n=   305 (11.8%)  mean IRI  3.64  RMSE  2.43  MAE  1.53  signed +0.59   (Mean only RMSE  2.88)
+   loc4 L1                n=   144 ( 5.6%)  mean IRI  6.78  RMSE  1.81  MAE  1.32  signed +0.10   (Mean only RMSE  2.37)
+   loc4 R2                n=   138 ( 5.3%)  mean IRI  7.58  RMSE  2.23  MAE  1.67  signed -0.28   (Mean only RMSE  3.10)
+
+20 largest errors:
+    1. loc 3 L2  seg_end   2810  measured  23.29  predicted  3.84  error -19.45  readings 19 occluded
+    2. loc 2 R1  seg_end    380  measured  24.02  predicted  5.19  error -18.83  readings 13
+    3. loc 1 R1  seg_end   4060  measured  24.15  predicted  6.32  error -17.83  readings 20 occluded
+    4. loc 2 L1  seg_end     40  measured  25.29  predicted  7.55  error -17.74  readings 30
+    5. loc 3 L2  seg_end   3510  measured  22.31  predicted  4.74  error -17.57  readings 12
+    6. loc 3 R2  seg_end   3000  measured  21.91  predicted  5.49  error -16.42  readings 10 occluded
+    7. loc 3 R2  seg_end   2750  measured  20.02  predicted  3.79  error -16.23  readings 14
+    8. loc 3 L2  seg_end   4130  measured  18.61  predicted  3.94  error -14.67  readings 26 occluded
+    9. loc 2 L1  seg_end    680  measured  19.48  predicted  5.30  error -14.18  readings 36
+   10. loc 2 L1  seg_end    650  measured  22.36  predicted  8.45  error -13.91  readings 18
+   11. loc 1 L1  seg_end   1470  measured  19.47  predicted  6.23  error -13.24  readings 28
+   12. loc 1 R1  seg_end   4320  measured  19.14  predicted  6.27  error -12.87  readings 23
+   13. loc 1 L1  seg_end     20  measured  22.11  predicted  9.39  error -12.72  readings 56
+   14. loc 2 L1  seg_end   2540  measured  22.76  predicted 10.49  error -12.27  readings 19
+   15. loc 2 L1  seg_end    190  measured  18.05  predicted  5.84  error -12.21  readings 20
+   16. loc 3 L2  seg_end   2030  measured  19.11  predicted  7.12  error -11.99  readings 25
+   17. loc 2 R1  seg_end    590  measured  18.82  predicted  7.27  error -11.55  readings 16
+   18. loc 1 R1  seg_end   4300  measured  16.86  predicted  5.48  error -11.38  readings 20
+   19. loc 2 L1  seg_end   2870  measured  20.09  predicted  8.75  error -11.34  readings 101
+   20. loc 2 L1  seg_end   2840  measured  18.84  predicted  7.55  error -11.29  readings 52
+
+----------------------------------------------------------------------------------------------------
+Saved in output/final/error_analysis/: error_by_group.csv, largest_errors.csv, error_by_group.png, chainage_profiles.png, largest_errors_contact_sheet.jpg
+====================================================================================================
+STAGE 9 - integrated pipeline
+====================================================================================================
+
+>>> train and save final models (all labelled segments)
+    fused    : Fused (concat) / XGBoost (1313 features), settings of outer fold 5 (lowest inner-CV RMSE 2.428); cross-validated RMSE 2.562 m/km; saved output/final/pipeline/model_fused.joblib
+    vibration: Vibration / XGBoost (33 features), settings of outer fold 5 (lowest inner-CV RMSE 2.427); cross-validated RMSE 2.582 m/km; saved output/final/pipeline/model_vibration.joblib
+<<< train and save final models (all labelled segments): 10.0 s
+
+>>> prepare run folder
+    /Users/inezreyhanz/Projects/IRI_fusion_v2/output/pipeline_runs/current_data  (1 Class 3 file(s); Class 1 = data/Combined Raw Class 1)
+<<< prepare run folder: 0.0 s
+
+>>> step 2 clean Class 3
+    ----------------------------------------------------------------------
+    Saved output/class3_clean.parquet  (220,213 rows x 18 columns)
+    Saved output/class3_session_log.csv  (28 sessions)
+<<< step 2 clean Class 3: 11.1 s
+
+>>> step 3 Class 1 daytime
+    Saved output/class1_100m.parquet
+    Saved output/class1_track.parquet
+    Saved output/class1_survey_summary.csv
+<<< step 3 Class 1 daytime: 0.9 s
+
+>>> step 5 match sessions
+    ------------------------------------------------------------------------------------
+    Saved output/session_matches.csv  (96 run x lane rows)
+    Saved output/session_unmatched.csv  (28 rows)
+<<< step 5 match sessions: 0.9 s
+
+>>> step 6 align
+    Saved output/class3_aligned.parquet  (58,846 readings x 33 columns)
+    Saved output/alignment_summary.csv  (33 runs)
+    Saved output/alignment_check.csv  (2,918 phone 10 m segments)
+<<< step 6 align: 0.7 s
+
+>>> step 7 vibration features
+       dominant frequency   : median 2.34 Hz; band shares 1-3/3-6/6-12 Hz = 0.34/0.35/0.20
+       saved output/vib_features_100m.parquet
+    ------------------------------------------------------------------------------------
+<<< step 7 vibration features: 4.4 s
+
+>>> step 8 images
+    Saved output/example_crop_1.png   <- LOCATION1_SIANG_L1-ROW-0-00001.jpg  (left: full frame + crop box, right: model input)
+    Saved output/example_crop_2.png   <- LOCATION2_SIANG_R1-ROW-0-00038.jpg  (left: full frame + crop box, right: model input)
+    Saved output/example_crop_3.png   <- LOCATION3_SIANG_R1-ROW-0-00163.jpg  (left: full frame + crop box, right: model input)
+<<< step 8 images: 0.9 s
+
+>>> step 9 assemble
+    ------------------------------------------------------------------------------------
+    Saved output/fused_10m_no_images.csv  (62 columns)
+    Saved output/fusion_report.md
+<<< step 9 assemble: 0.8 s
+
+>>> build segment features
+    2,635 segments with phone data, 2,630 with a linked image
+<<< build segment features: 0.1 s
+
+>>> predict
+<<< predict: 0.1 s
+
+>>> write CSV, GeoJSON and map
+<<< write CSV, GeoJSON and map: 2.7 s
+
+====================================================================================================
+SUMMARY
+====================================================================================================
+2,635 segments predicted: fused 2,630, vibration-only 5
+predicted IRI class: fair 985, good 788, poor 753, bad 109
+vs measured IRI on 2,589 segments: RMSE 1.40 m/km, same class 69%   <- TRAINING data: optimistic, not an evaluation
+
+Timing:
+   train and save final models (all labelled segments)      10.0 s
+   prepare run folder                                        0.0 s
+   step 2 clean Class 3                                     11.1 s
+   step 3 Class 1 daytime                                    0.9 s
+   step 5 match sessions                                     0.9 s
+   step 6 align                                              0.7 s
+   step 7 vibration features                                 4.4 s
+   step 8 images                                             0.9 s
+   step 9 assemble                                           0.8 s
+   build segment features                                    0.1 s
+   predict                                                   0.1 s
+   write CSV, GeoJSON and map                                2.7 s
+   TOTAL                                                    32.7 s
+
+NOTE: Predictions on the TRAINING data: the models were trained on these same segments. They illustrate the pipeline and are NOT an evaluation (see steps 11-23).
+Saved output/final/predictions_map.csv, predictions_map.geojson, predictions_map.png; models and timing in output/final/pipeline/

@@ -1,0 +1,19 @@
+resolution_m,split,model,level,group,n_features,share_sum_abs_pct,share_net_pct,sum_mean_abs_shap,net_mean_abs_shap,mean_abs_shap_per_feature
+10,blocks,XGBoost,modality,image,1280,76.2459,45.34,5.214,0.8125,0.0041
+10,blocks,XGBoost,modality,quality,3,0.6759,2.2056,0.0462,0.0395,0.0154
+10,blocks,XGBoost,modality,vibration,30,23.0782,52.4544,1.5782,0.94,0.0526
+10,blocks,XGBoost,detailed,frequency + wavelet,11,1.0666,1.8198,0.0729,0.0397,0.0066
+10,blocks,XGBoost,detailed,image embedding,1280,76.2459,37.2013,5.214,0.8125,0.0041
+10,blocks,XGBoost,detailed,quality indicators,3,0.6759,1.8097,0.0462,0.0395,0.0154
+10,blocks,XGBoost,detailed,speed,1,6.7771,21.22,0.4634,0.4634,0.4634
+10,blocks,XGBoost,detailed,time-domain vibration,18,15.2345,37.9492,1.0418,0.8288,0.0579
+100,blocks,Random Forest,modality,image,1280,83.4096,67.6712,2.9791,0.935,0.0023
+100,blocks,Random Forest,modality,image count,1,0.0,0.0,0.0,0.0,0.0
+100,blocks,Random Forest,modality,quality,3,0.4797,1.1176,0.0171,0.0154,0.0057
+100,blocks,Random Forest,modality,vibration,30,16.1107,31.2112,0.5754,0.4312,0.0192
+100,blocks,Random Forest,detailed,frequency + wavelet,11,2.0872,4.2818,0.0745,0.0618,0.0068
+100,blocks,Random Forest,detailed,image embedding,1280,83.4096,64.7736,2.9791,0.935,0.0023
+100,blocks,Random Forest,detailed,images averaged (100 m),1,0.0,0.0,0.0,0.0,0.0
+100,blocks,Random Forest,detailed,quality indicators,3,0.4797,1.0697,0.0171,0.0154,0.0057
+100,blocks,Random Forest,detailed,speed,1,1.4741,3.6475,0.0526,0.0526,0.0526
+100,blocks,Random Forest,detailed,time-domain vibration,18,12.5494,26.2273,0.4482,0.3786,0.0249

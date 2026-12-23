@@ -1,0 +1,14 @@
+stage,seconds
+train and save final models (all labelled segments),9.5
+prepare run folder,0.0
+step 2 clean Class 3,11.3
+step 3 Class 1 daytime,0.9
+step 5 match sessions,0.9
+step 6 align,0.7
+step 7 vibration features,4.5
+step 8 images,0.9
+step 9 assemble,0.8
+build segment features,0.1
+predict,0.2
+"write CSV, GeoJSON and map",2.8
+TOTAL,32.6

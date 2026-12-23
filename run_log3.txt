@@ -1,0 +1,191 @@
+----------------------------------------------------------------------------------------------------
+STAGE 7c - 1D-CNN and CNN-LSTM on raw vibration sequences, resolutions [100] m (device: mps)
+----------------------------------------------------------------------------------------------------
+Estimated run time (device mps; one 3-epoch run timed per model x input, ~45 epochs assumed, 30 candidates + 3 seeds per outer fold):
+    folds loaded from output/models/folds_100m.csv (same as step 11)
+  100 m:   29.6 min  (255 segments, 255 with a sequence, median 201 readings per segment)
+  total :   29.6 min (~0.5 h; splits: blocks, location). Treat as +-50%.
+    folds loaded from output/models/folds_100m.csv (same as step 11)
+
+=== 100 m: 255 segments; sequences 256 steps x 4 channels (resampled by time); 255 with a sequence, 0 without (< 16 readings, filled with the training mean); median readings 201
+    [blocks  ] 1D-CNN   Vibration       fold 1: f=48 k=4 drop 0.48 lr 6.1e-03  epochs [5, 2, 1]  RMSE 3.389   [total 1 min]
+    [blocks  ] 1D-CNN   Vibration       fold 2: f=64 k=7 drop 0.32 lr 3.3e-03  epochs [5, 11, 5]  RMSE 3.719   [total 1 min]
+    [blocks  ] 1D-CNN   Vibration       fold 3: f=32 k=4 drop 0.28 lr 1.3e-04  epochs [92, 63, 56]  RMSE 2.775   [total 2 min]
+    [blocks  ] 1D-CNN   Vibration       fold 4: f=64 k=7 drop 0.32 lr 3.3e-03  epochs [4, 3, 4]  RMSE 3.332   [total 3 min]
+    [blocks  ] 1D-CNN   Vibration       fold 5: f=16 k=6 drop 0.22 lr 5.2e-03  epochs [14, 3, 3]  RMSE 1.522   [total 4 min]
+    [blocks  ] 1D-CNN   Vibration       RMSE 2.947 +- 0.866  R2 +0.095   (4.3 min)
+    [blocks  ] 1D-CNN   Fused (concat)  fold 1: f=48 k=4 drop 0.48 lr 6.1e-03  epochs [25, 5, 31]  RMSE 3.466   [total 5 min]
+    [blocks  ] 1D-CNN   Fused (concat)  fold 2: f=48 k=4 drop 0.48 lr 6.1e-03  epochs [24, 22, 21]  RMSE 3.409   [total 6 min]
+    [blocks  ] 1D-CNN   Fused (concat)  fold 3: f=32 k=5 drop 0.07 lr 1.7e-04  epochs [35, 37, 34]  RMSE 2.542   [total 7 min]
+    [blocks  ] 1D-CNN   Fused (concat)  fold 4: f=24 k=5 drop 0.11 lr 6.6e-04  epochs [29, 40, 28]  RMSE 3.428   [total 8 min]
+    [blocks  ] 1D-CNN   Fused (concat)  fold 5: f=64 k=6 drop 0.48 lr 4.5e-04  epochs [111, 16, 19]  RMSE 1.470   [total 9 min]
+    [blocks  ] 1D-CNN   Fused (concat)  RMSE 2.863 +- 0.870  R2 +0.149   (5.0 min)
+    [blocks  ] CNN-LSTM Vibration       fold 1: f=32 k=4 drop 0.28 lr 1.3e-04  epochs [1, 1, 2]  RMSE 3.698   [total 10 min]
+    [blocks  ] CNN-LSTM Vibration       fold 2: f=16 k=5 drop 0.15 lr 1.2e-04  epochs [27, 26, 27]  RMSE 3.687   [total 10 min]
+    [blocks  ] CNN-LSTM Vibration       fold 3: f=48 k=6 drop 0.10 lr 8.6e-04  epochs [36, 24, 4]  RMSE 2.916   [total 12 min]
+    [blocks  ] CNN-LSTM Vibration       fold 4: f=48 k=6 drop 0.10 lr 8.6e-04  epochs [19, 26, 3]  RMSE 3.543   [total 12 min]
+    [blocks  ] CNN-LSTM Vibration       fold 5: f=16 k=5 drop 0.15 lr 1.2e-04  epochs [33, 46, 39]  RMSE 1.798   [total 13 min]
+    [blocks  ] CNN-LSTM Vibration       RMSE 3.129 +- 0.810  R2 -0.040   (3.9 min)
+    [blocks  ] CNN-LSTM Fused (concat)  fold 1: f=48 k=4 drop 0.48 lr 6.1e-03  epochs [24, 4, 3]  RMSE 3.469   [total 14 min]
+    [blocks  ] CNN-LSTM Fused (concat)  fold 2: f=16 k=6 drop 0.05 lr 8.9e-03  epochs [5, 3, 6]  RMSE 3.367   [total 15 min]
+    [blocks  ] CNN-LSTM Fused (concat)  fold 3: f=48 k=5 drop 0.08 lr 1.0e-03  epochs [9, 11, 5]  RMSE 2.619   [total 16 min]
+    [blocks  ] CNN-LSTM Fused (concat)  fold 4: f=16 k=6 drop 0.05 lr 8.9e-03  epochs [3, 2, 3]  RMSE 2.969   [total 17 min]
+    [blocks  ] CNN-LSTM Fused (concat)  fold 5: f=64 k=7 drop 0.32 lr 3.3e-03  epochs [4, 4, 4]  RMSE 1.909   [total 17 min]
+    [blocks  ] CNN-LSTM Fused (concat)  RMSE 2.867 +- 0.633  R2 +0.097   (4.2 min)
+    [location] 1D-CNN   Vibration       fold 1: f=64 k=5 drop 0.18 lr 7.1e-03  epochs [6, 8, 12]  RMSE 2.335   [total 18 min]
+    [location] 1D-CNN   Vibration       fold 2: f=64 k=7 drop 0.32 lr 3.3e-03  epochs [27, 5, 9]  RMSE 2.969   [total 19 min]
+    [location] 1D-CNN   Vibration       fold 3: f=32 k=5 drop 0.41 lr 2.2e-04  epochs [117, 15, 10]  RMSE 4.867   [total 20 min]
+    [location] 1D-CNN   Vibration       fold 4: f=64 k=7 drop 0.32 lr 3.3e-03  epochs [56, 24, 41]  RMSE 2.306   [total 21 min]
+    [location] 1D-CNN   Vibration       RMSE 3.119 +- 1.205  R2 -0.293   (4.0 min)
+    [location] 1D-CNN   Fused (concat)  fold 1: f=48 k=6 drop 0.16 lr 4.6e-03  epochs [26, 15, 18]  RMSE 1.424   [total 22 min]
+    [location] 1D-CNN   Fused (concat)  fold 2: f=64 k=5 drop 0.18 lr 7.1e-03  epochs [35, 37, 72]  RMSE 3.092   [total 24 min]
+    [location] 1D-CNN   Fused (concat)  fold 3: f=32 k=5 drop 0.07 lr 1.7e-04  epochs [89, 56, 90]  RMSE 4.708   [total 25 min]
+    [location] 1D-CNN   Fused (concat)  fold 4: f=64 k=5 drop 0.18 lr 7.1e-03  epochs [50, 39, 22]  RMSE 1.481   [total 26 min]
+    [location] 1D-CNN   Fused (concat)  RMSE 2.676 +- 1.559  R2 +0.163   (4.7 min)
+    [location] CNN-LSTM Vibration       fold 1: f=64 k=7 drop 0.32 lr 3.3e-03  epochs [32, 1, 9]  RMSE 2.267   [total 27 min]
+    [location] CNN-LSTM Vibration       fold 2: f=64 k=5 drop 0.18 lr 7.1e-03  epochs [9, 11, 20]  RMSE 3.477   [total 27 min]
+    [location] CNN-LSTM Vibration       fold 3: f=64 k=5 drop 0.18 lr 7.1e-03  epochs [22, 17, 22]  RMSE 5.009   [total 29 min]
+    [location] CNN-LSTM Vibration       fold 4: f=32 k=6 drop 0.22 lr 4.6e-03  epochs [12, 14, 42]  RMSE 2.505   [total 30 min]
+    [location] CNN-LSTM Vibration       RMSE 3.315 +- 1.245  R2 -0.435   (3.7 min)
+    [location] CNN-LSTM Fused (concat)  fold 1: f=16 k=6 drop 0.05 lr 8.9e-03  epochs [20, 16, 26]  RMSE 1.579   [total 31 min]
+    [location] CNN-LSTM Fused (concat)  fold 2: f=64 k=5 drop 0.18 lr 7.1e-03  epochs [63, 15, 14]  RMSE 2.984   [total 32 min]
+    [location] CNN-LSTM Fused (concat)  fold 3: f=16 k=5 drop 0.15 lr 1.2e-04  epochs [90, 87, 90]  RMSE 4.623   [total 33 min]
+    [location] CNN-LSTM Fused (concat)  fold 4: f=64 k=5 drop 0.18 lr 7.1e-03  epochs [36, 22, 54]  RMSE 1.490   [total 34 min]
+    [location] CNN-LSTM Fused (concat)  RMSE 2.669 +- 1.472  R2 +0.152   (4.5 min)
+
+====================================================================================================
+Sequence models vs the other tuned models (mean RMSE over outer folds)
+====================================================================================================
+
+100 m, split = blocks
+         input         model  rmse_mean  rmse_std  r2_mean
+Fused (concat)       XGBoost     2.5082    0.7707   0.3257
+Fused (concat) Random Forest     2.6717    0.7689   0.2413
+Fused (concat)           MLP     2.7012    0.5838   0.1852
+   Fused (PCA) Random Forest     2.7085    0.8441   0.2357
+         Image       XGBoost     2.7522    0.7700   0.1729
+         Image Random Forest     2.7591    0.7520   0.1733
+   Fused (PCA)       XGBoost     2.8043    0.8083   0.1650
+     Vibration           SVR     2.8610    0.9505   0.1575
+Fused (concat)        1D-CNN     2.8629    0.8696   0.1492
+Fused (concat)      CNN-LSTM     2.8665    0.6326   0.0968
+     Vibration Random Forest     2.8873    0.7031   0.1035
+         Image           SVR     2.8985    0.8416   0.1176
+   Fused (PCA)           SVR     2.9030    0.8330   0.1151
+     Vibration        1D-CNN     2.9474    0.8659   0.0946
+     Vibration       XGBoost     2.9568    0.5041  -0.0445
+Fused (concat)           SVR     2.9979    0.5354  -0.0267
+         Image           MLP     3.0132    0.6608  -0.0360
+     Vibration      CNN-LSTM     3.1285    0.8097  -0.0396
+     Vibration           MLP     3.2123    0.5467  -0.1956
+
+100 m, split = location
+         input         model  rmse_mean  rmse_std  r2_mean
+Fused (concat)      CNN-LSTM     2.6690    1.4718   0.1518
+Fused (concat)        1D-CNN     2.6761    1.5594   0.1634
+Fused (concat)       XGBoost     2.6809    1.4825   0.1509
+Fused (concat) Random Forest     2.7172    1.4357   0.1201
+Fused (concat)           MLP     2.7267    1.3251   0.0940
+         Image           MLP     2.7849    1.4248   0.0750
+         Image Random Forest     2.8591    1.5208   0.0278
+     Vibration Random Forest     2.8706    1.4028  -0.0070
+         Image           SVR     2.8943    1.4845   0.0006
+Fused (concat)           SVR     2.9020    1.3133  -0.0837
+     Vibration       XGBoost     2.9035    1.3185  -0.0860
+   Fused (PCA)           SVR     2.9576    1.3252  -0.1195
+     Vibration           SVR     2.9753    1.4949  -0.0908
+   Fused (PCA) Random Forest     2.9788    1.2529  -0.1314
+         Image       XGBoost     2.9794    1.6133  -0.0740
+     Vibration        1D-CNN     3.1195    1.2049  -0.2927
+     Vibration      CNN-LSTM     3.3146    1.2450  -0.4349
+     Vibration           MLP     3.3361    1.2250  -0.5174
+   Fused (PCA)       XGBoost     3.3788    1.1358  -0.6250
+
+Appended 1D-CNN and CNN-LSTM rows to output/models/tuned_results_folds.csv, output/models/tuned_results_summary.csv, output/models/tuned_best_params.csv
+--------------------------------------------------------------------------------------------------------
+STAGE 8a - final comparison: best tuned model per input, mean (SD) over outer folds
+--------------------------------------------------------------------------------------------------------
+
+10 m, split = blocks
+            input best model    from          RMSE           MAE             R2     r
+        Mean only          - step 11 3.139 (0.331) 2.245 (0.091) -0.023 (0.031)     -
+        Vibration    XGBoost step 16 2.582 (0.292) 1.728 (0.148) +0.307 (0.062) 0.558
+            Image    XGBoost step 16 2.812 (0.374) 1.896 (0.151) +0.181 (0.082) 0.448
+   Fused (concat)    XGBoost step 16 2.562 (0.355) 1.703 (0.149) +0.319 (0.089) 0.570
+      Fused (PCA)        SVR step 16 2.608 (0.330) 1.646 (0.156) +0.296 (0.053) 0.566
+Fused (attention)  Attention step 15 2.616 (0.336) 1.720 (0.150) +0.289 (0.081) 0.549
+
+10 m, split = location
+            input best model              from          RMSE           MAE             R2     r
+        Mean only          -           step 11 3.336 (0.806) 2.470 (0.436) -0.499 (0.348)     -
+        Vibration      Ridge step 11 (RidgeCV) 2.748 (0.656) 1.840 (0.339) -0.017 (0.256) 0.375
+            Image      Ridge step 11 (RidgeCV) 3.153 (0.836) 2.358 (0.820) -0.378 (0.624) 0.139
+   Fused (concat)      Ridge step 11 (RidgeCV) 2.743 (0.671) 1.895 (0.393) -0.022 (0.325) 0.364
+      Fused (PCA)      Ridge step 11 (RidgeCV) 2.797 (0.667) 1.889 (0.355) -0.056 (0.264) 0.331
+Fused (attention)  Attention           step 15 2.929 (0.628) 2.144 (0.434) -0.188 (0.392) 0.290
+
+100 m, split = blocks
+            input    best model              from          RMSE           MAE             R2     r
+        Mean only             -           step 11 3.181 (0.679) 2.188 (0.338) -0.119 (0.241)     -
+        Vibration         Ridge step 11 (RidgeCV) 2.851 (0.771) 1.648 (0.286) +0.140 (0.080) 0.456
+            Image       XGBoost           step 16 2.752 (0.770) 1.715 (0.278) +0.173 (0.215) 0.474
+   Fused (concat)       XGBoost           step 16 2.508 (0.771) 1.497 (0.331) +0.326 (0.157) 0.600
+      Fused (PCA) Random Forest           step 16 2.709 (0.844) 1.567 (0.434) +0.236 (0.099) 0.514
+Fused (attention)     Attention           step 15 2.790 (0.604) 1.581 (0.234) +0.135 (0.209) 0.482
+
+100 m, split = location
+            input    best model              from          RMSE           MAE             R2     r
+        Mean only             -           step 11 3.334 (1.085) 2.401 (0.726) -0.497 (0.319)     -
+        Vibration Random Forest           step 16 2.871 (1.403) 1.731 (0.659) -0.007 (0.090) 0.350
+            Image           MLP           step 17 2.785 (1.425) 2.124 (1.197) +0.075 (0.164) 0.435
+   Fused (concat)      CNN-LSTM           step 18 2.669 (1.472) 1.848 (0.992) +0.152 (0.258) 0.412
+      Fused (PCA)         Ridge step 11 (RidgeCV) 2.930 (1.303) 1.898 (0.564) -0.071 (0.125) 0.359
+Fused (attention)     Attention           step 15 2.769 (1.415) 2.026 (1.111) +0.083 (0.125) 0.412
+
+--------------------------------------------------------------------------------------------------------
+FUSION TEST: best fused vs best single-modality input (same outer folds)
+--------------------------------------------------------------------------------------------------------
+    folds loaded from output/models/folds_10m.csv (same as step 11)
+  regenerating out-of-fold predictions: 10 m blocks Fused (concat) / XGBoost ... done (257 s; max |refit - logged| fold RMSE = 0.006)
+  regenerating out-of-fold predictions: 10 m blocks Vibration / XGBoost ... done (1 s; max |refit - logged| fold RMSE = 0.003)
+  regenerating out-of-fold predictions: 10 m location Fused (concat) / Ridge ... done (8 s; max |refit - logged| fold RMSE = 0.000)
+  regenerating out-of-fold predictions: 10 m location Vibration / Ridge ... done (0 s; max |refit - logged| fold RMSE = 0.000)
+    folds loaded from output/models/folds_100m.csv (same as step 11)
+  regenerating out-of-fold predictions: 100 m blocks Fused (concat) / XGBoost ... done (94 s; max |refit - logged| fold RMSE = 0.010)
+  regenerating out-of-fold predictions: 100 m blocks Image / XGBoost ... done (60 s; max |refit - logged| fold RMSE = 0.017)
+  regenerating out-of-fold predictions: 100 m location Fused (concat) / CNN-LSTM ... done (30 s; max |refit - logged| fold RMSE = 0.103)
+    [warn] refit differs from the logged run by up to 0.103 m/km (GPU/MPS or a changed setting); part (b) uses the refit predictions, part (a) the logged scores
+  regenerating out-of-fold predictions: 100 m location Image / MLP ... done (4 s; max |refit - logged| fold RMSE = 0.151)
+    [warn] refit differs from the logged run by up to 0.151 m/km (GPU/MPS or a changed setting); part (b) uses the refit predictions, part (a) the logged scores
+
+10 m, blocks:  Fused (concat) / XGBoost  vs  Vibration / XGBoost
+   fold means      : fused 2.562, single 2.582, Mean only 3.139
+   (a) per fold    : fused - single = -0.173 -0.038 +0.008 +0.035 +0.066  -> mean -0.021 (SD 0.094); fusion wins 2/5 folds
+   (b) bootstrap   : out-of-fold RMSE fused 2.580, single 2.593, Mean only 3.154
+                     fused - single = -0.013, 95% CI [-0.078, +0.047]  -> no clear difference (CI includes 0)
+                     best (Fused (concat) / XGBoost) - Mean only = -0.573, 95% CI [-0.706, -0.431]  -> beats Mean only
+
+10 m, location:  Fused (concat) / Ridge  vs  Vibration / Ridge
+   fold means      : fused 2.743, single 2.748, Mean only 3.336
+   (a) per fold    : fused - single = -0.052 -0.056 +0.123 -0.037  -> mean -0.005 (SD 0.086); fusion wins 3/4 folds
+   (b) bootstrap   : out-of-fold RMSE fused 2.774, single 2.777, Mean only 3.326
+                     fused - single = -0.003, 95% CI [-0.046, +0.043]  -> no clear difference (CI includes 0)
+                     best (Fused (concat) / Ridge) - Mean only = -0.552, 95% CI [-0.683, -0.391]  -> beats Mean only
+
+100 m, blocks:  Fused (concat) / XGBoost  vs  Image / XGBoost
+   fold means      : fused 2.508, single 2.752, Mean only 3.181
+   (a) per fold    : fused - single = -0.275 -0.185 -0.170 -0.317 -0.274  -> mean -0.244 (SD 0.063); fusion wins 5/5 folds
+   (b) bootstrap   : out-of-fold RMSE fused 2.597, single 2.830, Mean only 3.238
+                     fused - single = -0.233, 95% CI [-0.323, -0.144]  -> fusion better (CI below 0)
+                     best (Fused (concat) / XGBoost) - Mean only = -0.641, 95% CI [-0.932, -0.351]  -> beats Mean only
+
+100 m, location:  Fused (concat) / CNN-LSTM  vs  Image / MLP
+   fold means      : fused 2.669, single 2.785, Mean only 3.334
+   (a) per fold    : fused - single = +0.060 -0.043 -0.071 -0.410  -> mean -0.116 (SD 0.204); fusion wins 3/4 folds
+   (b) bootstrap   : out-of-fold RMSE fused 2.942, single 2.993, Mean only 3.381
+                     fused - single = -0.051, 95% CI [-0.238, +0.121]  -> no clear difference (CI includes 0)
+                     best (Fused (concat) / CNN-LSTM) - Mean only = -0.439, 95% CI [-0.640, -0.252]  -> beats Mean only
+
+--------------------------------------------------------------------------------------------------------
+Saved output/final/final_comparison.csv, fusion_test.csv, oof_*m.csv, fusion_rmse_difference.png
+Done in 7.6 min

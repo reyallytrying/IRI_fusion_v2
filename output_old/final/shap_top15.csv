@@ -1,0 +1,31 @@
+resolution_m,split,model,rank,feature,modality,group,mean_abs_shap,share_pct
+10,blocks,XGBoost,1,speed_mean_ms,vibration,speed,0.46344,6.77708
+10,blocks,XGBoost,2,x_std,vibration,time-domain vibration,0.23729,3.47
+10,blocks,XGBoost,3,z_std,vibration,time-domain vibration,0.15733,2.30062
+10,blocks,XGBoost,4,x_rms,vibration,time-domain vibration,0.10461,1.52972
+10,blocks,XGBoost,5,y_std,vibration,time-domain vibration,0.10316,1.50856
+10,blocks,XGBoost,6,mag_p2p,vibration,time-domain vibration,0.10088,1.47524
+10,blocks,XGBoost,7,z_rms,vibration,time-domain vibration,0.08825,1.29051
+10,blocks,XGBoost,8,mag_absmax,vibration,time-domain vibration,0.08399,1.22826
+10,blocks,XGBoost,9,img_1055,image,image embedding,0.07643,1.11765
+10,blocks,XGBoost,10,y_rms,vibration,time-domain vibration,0.07621,1.11441
+10,blocks,XGBoost,11,img_1269,image,image embedding,0.06609,0.96646
+10,blocks,XGBoost,12,img_368,image,image embedding,0.0628,0.9183
+10,blocks,XGBoost,13,img_878,image,image embedding,0.05906,0.8637
+10,blocks,XGBoost,14,img_633,image,image embedding,0.04695,0.68651
+10,blocks,XGBoost,15,img_174,image,image embedding,0.04662,0.68174
+100,blocks,Random Forest,1,img_15,image,image embedding,0.13623,3.81421
+100,blocks,Random Forest,2,img_1269,image,image embedding,0.07499,2.09951
+100,blocks,Random Forest,3,x_rms,vibration,time-domain vibration,0.06996,1.95872
+100,blocks,Random Forest,4,img_221,image,image embedding,0.06363,1.78166
+100,blocks,Random Forest,5,img_467,image,image embedding,0.06277,1.75749
+100,blocks,Random Forest,6,x_std,vibration,time-domain vibration,0.06163,1.72542
+100,blocks,Random Forest,7,speed_mean_ms,vibration,speed,0.05265,1.47411
+100,blocks,Random Forest,8,mag_p2p,vibration,time-domain vibration,0.04939,1.38272
+100,blocks,Random Forest,9,mag_absmax,vibration,time-domain vibration,0.04464,1.24999
+100,blocks,Random Forest,10,z_rms,vibration,time-domain vibration,0.03877,1.08542
+100,blocks,Random Forest,11,img_666,image,image embedding,0.03364,0.94183
+100,blocks,Random Forest,12,img_174,image,image embedding,0.03062,0.85725
+100,blocks,Random Forest,13,mag_min,vibration,time-domain vibration,0.02943,0.82388
+100,blocks,Random Forest,14,img_920,image,image embedding,0.02899,0.8116
+100,blocks,Random Forest,15,y_std,vibration,time-domain vibration,0.02897,0.81104
